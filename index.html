@@ -162,7 +162,8 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 .card-foreign, 
 .card-rnokpp, 
 .card-driver, 
-.card-edoc {
+.card-edoc 
+.card-pension{
   background: rgba(255, 255, 255, 0.05) !important; 
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
@@ -1229,6 +1230,68 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
             </div>
           </div>
 
+
+
+
+
+
+            <div class="flip-card-inner" data-index="6">
+  <div class="passport-card-front card-pension" id="front-6">
+    <h2 class="doc-header-title">Пенсійне<br>посвідчення</h2>
+    <div class="doc-main-body">
+      <img class="doc-avatar doc-photo" src="" alt="">
+      <div class="doc-fields">
+        <div class="field-block">
+          <span class="field-label">Дата народження:</span>
+          <span class="field-value doc-dob"></span>
+        </div>
+        <div class="field-block">
+          <span class="field-label">Номер:</span>
+          <span class="field-value doc-pension-num"></span>
+        </div>
+        <div class="field-block">
+          <span class="field-label">Вид пенсії:</span>
+          <span class="field-value doc-pension-type"></span>
+        </div>
+      </div>
+    </div>
+    <div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>
+    <div class="doc-footer">
+      <div class="doc-name-block">
+        <span class="doc-last-name doc-lastname"></span>
+        <span class="doc-first-name doc-fn-pat"></span>
+      </div>
+      <button class="doc-menu-btn" data-cardidx="6"></button>
+    </div>
+  </div>
+  <div class="passport-card-back" id="back-6">
+    <div class="back-tap-zone" data-cardidx="6">
+      <div class="timer-text countdown-timer-el">Код діятиме ще 2:59 хв</div>
+      <div class="code-display-container">
+        <div class="qrcode-box" id="qrcode-6"></div>
+        <svg class="barcode-box" id="barcode-6"></svg>
+      </div>
+      <div class="back-controls-row">
+        <div class="control-item" data-type="qr" data-cardidx="6">
+          <button class="control-btn-circle btn-black qr-btn-el"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);" alt="QR"></button>
+          <span>QR-код</span>
+        </div>
+        <div class="control-item" data-type="bar" data-cardidx="6">
+          <button class="control-btn-circle btn-gray bar-btn-el"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;" alt="Barcode"></button>
+          <span>Штрихкод</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            
+            
+
+
+
+            
           <div class="flip-card-inner management-page-card" data-index="5">
             <div class="management-layout">
               <div class="manage-box">
@@ -1477,7 +1540,11 @@ var USER = {
   driverAuthority:'ТСЦ 8041',
   driverIssue:    '22.01.2025',
   driverExpiry:   '22.01.2055',
-  taxVerifiedDate:'21.01.2026'
+  taxVerifiedDate:'21.01.2026',
+  photoPension:   'https://i.postimg.cc/nh5RWdHF/image.png',
+  pensionNum:     '1234567890',
+  pensionType:    'За віком',
+  pensionIssue:   '15.03.2024',
 
 };
 /* ================================================================ */
@@ -1492,6 +1559,7 @@ var CARDS = {
   rnokpp:     true,  // 2 — Картка платника податків
   driver:     true,  // 3 — Посвідчення водія
   edoc:       true,  // 4 — єДокумент
+  pension:    true,  // 6 — Пенсійне посвідчення
   management: true   // 5 — Сторінка «Додати / Змінити порядок»
 };
 
@@ -1502,6 +1570,7 @@ var CARD_INDEX_MAP = {
   driver: 3,
   edoc: 4,
   management: 5
+  pension: 6
 };
 
 var currentPin = [];
@@ -1523,7 +1592,7 @@ function populateUserData() {
   if (cm) cm.textContent = 'Накопичено кешбеку за ' + months[new Date().getMonth()];
 
   /* Різні фото для різних карток */
-  var photoMap = {0: USER.photoUA, 1: USER.photoIntl, 2: null, 3: USER.photoDL, 4: USER.photo};
+  var photoMap = {0: USER.photoUA, 1: USER.photoIntl, 2: null, 3: USER.photoDL, 4: USER.photo, 6: USER.photoPension};
   document.querySelectorAll('.flip-card-inner').forEach(function(card){
     var idx2 = parseInt(card.dataset.index);
     var ph = card.querySelector('.doc-photo');
@@ -1546,6 +1615,8 @@ function populateUserData() {
   document.querySelectorAll('.doc-rnokpp').forEach(function(el){ el.textContent = USER.rnokpp; });
   document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
   document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
+  document.querySelectorAll('.doc-pension-num').forEach(function(el){ el.textContent = USER.pensionNum; });
+document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textContent = USER.pensionType; });
 
   /* Картка 1 — прізвище/ім'я для перекладу */
   var f1 = document.getElementById('front-1');
@@ -1935,8 +2006,8 @@ dragTrigger.addEventListener('touchend', function(){
 var fiCurrentIdx = 0;
 function buildFullInfoContent(idx) {
   fiCurrentIdx = idx;
-  var titles = ['Паспорт громадянина України','International Passport','Картка платника податків','Driving Licence','єДокумент'];
-  var nums = [USER.passportNum, USER.foreignPassNum, USER.rnokpp, USER.driverLicNum, USER.rnokpp];
+ var titles = ['Паспорт громадянина України','International Passport','Картка платника податків','Driving Licence','єДокумент','','Пенсійне посвідчення'];
+var nums = [USER.passportNum, USER.foreignPassNum, USER.rnokpp, USER.driverLicNum, USER.rnokpp,'',USER.pensionNum];
   document.getElementById('fi-title').textContent = titles[idx];
   document.getElementById('fi-main-num').textContent = nums[idx];
   updateTickerTime();
@@ -1947,7 +2018,8 @@ function buildFullInfoContent(idx) {
   else if (idx === 1) html = fiForeign();
   else if (idx === 2) html = fiRnokpp();
   else if (idx === 3) html = fiDriver();
-  else html = fiEdoc();
+  else if (idx === 6) html = fiPension();
+else html = fiEdoc();
   html += fiQrBlock();
   scroll.innerHTML = html;
 
@@ -2084,6 +2156,21 @@ function fiEdoc(){
     + fCard(fBiRow('Місце народження:','Place of birth', USER.placeOfBirth) + fBiRow('Дата народження:','Date of birth', USER.dob));
 }
 
+
+
+function fiPension(){
+  return fPersonBlock(false)
+    + fCard(
+        fRow('Номер посвідчення:', '<span style="font-size:18px;font-weight:600;">' + USER.pensionNum + '</span>', USER.pensionNum)
+        + fRow('Вид пенсії:', USER.pensionType)
+        + fRow('Дата видачі:', USER.pensionIssue)
+      );
+}
+
+    
+
+
+    
 /* ---- COPY & TOAST ---- */
 function copyToClipboard(text){
   if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -777,28 +777,31 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 
 
 
-
-
-/* Жёстко обрезаем всё что вылезает за карточку */
-.document-card,
-.flip-card,
+/* Обрезаем только лицевую сторону карточки */
 .passport-card-front {
   overflow: hidden !important;
-  max-width: 100%;
+  position: relative;
 }
 
-/* Бегущая строка не должна вылезать */
+/* Бегущая строка — жёстко в рамках карточки */
 .marquee-container {
   overflow: hidden !important;
-  width: 100%;
-  max-width: 100%;
+  position: relative;
+  left: 0;
+  right: 0;
+  margin: 10px 0 0 0;
 }
 
 .marquee-text {
-  max-width: none; /* убираем ограничения */
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 15s linear infinite;
 }
 
-
+@keyframes marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
 
 
     

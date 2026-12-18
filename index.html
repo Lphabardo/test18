@@ -1528,6 +1528,11 @@ function populateUserData() {
     var idx2 = parseInt(card.dataset.index);
     var ph = card.querySelector('.doc-photo');
     if (ph && photoMap[idx2]) { ph.src = photoMap[idx2]; ph.alt = USER.firstName; }
+    
+  });
+
+
+
 
 
 
@@ -1587,10 +1592,14 @@ function populateUserData() {
 
 
 
-    
+
 
     
-  });
+
+
+
+
+    
   document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
   document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
   document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });

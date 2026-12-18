@@ -1533,11 +1533,50 @@ function populateUserData() {
 
 
 
+    
+  document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
+  document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
+  document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });
+  document.querySelectorAll('.doc-lastname').forEach(function(el){ el.textContent = USER.lastName; });
+  document.querySelectorAll('.doc-firstname').forEach(function(el){ el.textContent = USER.firstName; });
+  document.querySelectorAll('.doc-patronymic').forEach(function(el){ el.textContent = USER.patronymic; });
+  document.querySelectorAll('.doc-fn-pat').forEach(function(el){ el.textContent = USER.firstName + ' ' + USER.patronymic; });
+  document.querySelectorAll('.doc-foreign-num').forEach(function(el){ el.textContent = USER.foreignPassNum; });
+  document.querySelectorAll('.doc-foreign-expiry').forEach(function(el){ el.textContent = USER.foreignExpiry; });
+  document.querySelectorAll('.doc-rnokpp').forEach(function(el){ el.textContent = USER.rnokpp; });
+  document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
+  document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
+
+  /* Картка 1 — прізвище/ім'я для перекладу */
+  var f1 = document.getElementById('front-1');
+  if (f1) {
+    var ln1 = f1.querySelector('.doc-last-name');
+    var fn1 = f1.querySelector('.doc-first-name');
+    if (ln1) { ln1.dataset.uk = USER.lastName; ln1.dataset.en = USER.lastNameEn; ln1.textContent = USER.lastName; }
+    if (fn1) { fn1.dataset.uk = USER.firstName; fn1.dataset.en = USER.firstNameEn; fn1.textContent = USER.firstName; }
+  }
+  /* Картка 3 — права */
+  var f3 = document.getElementById('front-3');
+  if (f3) {
+    var ln3 = f3.querySelector('.doc-last-name');
+    var fn3 = f3.querySelector('.doc-first-name');
+    if (ln3) { ln3.dataset.uk = USER.lastName; ln3.dataset.en = USER.lastNameEn; ln3.textContent = USER.lastName; }
+    if (fn3) { fn3.dataset.uk = USER.firstName + ' ' + USER.patronymic; fn3.dataset.en = USER.firstNameEn; fn3.textContent = USER.firstName + ' ' + USER.patronymic; }
+  }
+}
+
+
+
+
+
 
 
 
     
-    function applyCardsConfig() {
+
+
+
+        function applyCardsConfig() {
   var track = document.getElementById('document-carousel-track');
   var dotsContainer = document.getElementById('dots-container-el');
   if (!track || !dotsContainer) return;
@@ -1593,44 +1632,12 @@ function populateUserData() {
 
 
 
-
     
 
 
-
+    
 
     
-  document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
-  document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
-  document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });
-  document.querySelectorAll('.doc-lastname').forEach(function(el){ el.textContent = USER.lastName; });
-  document.querySelectorAll('.doc-firstname').forEach(function(el){ el.textContent = USER.firstName; });
-  document.querySelectorAll('.doc-patronymic').forEach(function(el){ el.textContent = USER.patronymic; });
-  document.querySelectorAll('.doc-fn-pat').forEach(function(el){ el.textContent = USER.firstName + ' ' + USER.patronymic; });
-  document.querySelectorAll('.doc-foreign-num').forEach(function(el){ el.textContent = USER.foreignPassNum; });
-  document.querySelectorAll('.doc-foreign-expiry').forEach(function(el){ el.textContent = USER.foreignExpiry; });
-  document.querySelectorAll('.doc-rnokpp').forEach(function(el){ el.textContent = USER.rnokpp; });
-  document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
-  document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
-
-  /* Картка 1 — прізвище/ім'я для перекладу */
-  var f1 = document.getElementById('front-1');
-  if (f1) {
-    var ln1 = f1.querySelector('.doc-last-name');
-    var fn1 = f1.querySelector('.doc-first-name');
-    if (ln1) { ln1.dataset.uk = USER.lastName; ln1.dataset.en = USER.lastNameEn; ln1.textContent = USER.lastName; }
-    if (fn1) { fn1.dataset.uk = USER.firstName; fn1.dataset.en = USER.firstNameEn; fn1.textContent = USER.firstName; }
-  }
-  /* Картка 3 — права */
-  var f3 = document.getElementById('front-3');
-  if (f3) {
-    var ln3 = f3.querySelector('.doc-last-name');
-    var fn3 = f3.querySelector('.doc-first-name');
-    if (ln3) { ln3.dataset.uk = USER.lastName; ln3.dataset.en = USER.lastNameEn; ln3.textContent = USER.lastName; }
-    if (fn3) { fn3.dataset.uk = USER.firstName + ' ' + USER.patronymic; fn3.dataset.en = USER.firstNameEn; fn3.textContent = USER.firstName + ' ' + USER.patronymic; }
-  }
-}
-
 
 // Автоматическое выставление актуальной даты для ДІЯ.AI
 function updateAiPageDate() {

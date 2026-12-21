@@ -1737,39 +1737,39 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
    ЦЕНТРАЛЬНЕ СХОВИЩЕ — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
 ================================================================ */
 var USER = {
-  firstName: 'СЕМЕН',
-  lastName:       'КРАВЧУК',
-  patronymic:     'ДМИТРОВИЧ',
-  firstNameEn:    'SEMEN',
-  lastNameEn:     'KRAVCHUK',
-  dob:            '10.03.2000',
-  photoUA:        'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото паспорта України (URL або base64) */
-  photoIntl:      'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото закордонного паспорта */
-  photoDL:        'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото водійських прав */
-  photo:          'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото єДокументу */
-  signature:      'https://i.postimg.cc/GtZ6KS49/image.png',
+  firstName: 'АРТЕМ',
+  lastName:       'БОНДАРЄВ',
+  patronymic:     'МИКОЛАЙОВИЧ',
+  firstNameEn:    'ARTEM',
+  lastNameEn:     'BONDARIEV',
+  dob:            '11.08.1986',
+  photoUA:        'https://i.postimg.cc/bwPhK70Y/image.png',   /* ← ТУТ міняй фото паспорта України (URL або base64) */
+  photoIntl:      'https://i.postimg.cc/bwPhK70Y/image.png',   /* ← ТУТ міняй фото закордонного паспорта */
+  photoDL:        'https://i.postimg.cc/bwPhK70Y/image.png',   /* ← ТУТ міняй фото водійських прав */
+  photo:          'https://i.postimg.cc/bwPhK70Y/image.pngg',   /* ← ТУТ міняй фото єДокументу */
+  signature:      'https://i.postimg.cc/y82F1Tdk/image-455.png',
   sex:            'Ч', sexEn: 'M',
   nationality:    'Україна', nationalityEn: 'Ukraine',
-  placeOfBirth:   'М. ЛУЦЬК ВОЛИНСЬКА ОБЛАСТЬ, УКРАЇНА',
-  address:        'УКРАЇНА М. ОДЕСА, ВУЛ. СЕМЕНА ПАЛІЯ БУД. 72 КВ. 15', 
-  addressReg:     '30.04.2015',
+  placeOfBirth:   'М. ДНІПРОПЕТРОВСЬК ДНІПРОПЕТРОВСЬКА ОБЛАСТЬ, УКРАЇНА',
+  address:        'УКРАЇНА М. ДНІПРОПЕТРОВСЬК, ВУЛ. ТОПОЛЯ-3 БУД. 51 КВ. 36', 
+  addressReg:     '09.09.2003',
   passportNum:    '008337173',
   passportIssue:  '13.10.2022',
   passportExpiry: '13.10.2032',
   passportAuth:   '4651',
   unzr:           '20000310-06756',
-  foreignPassNum: 'FH637644',
-  foreignIssue:  '07.03.2025',
-  foreignExpiry:  '07.03.2035',
-  rnokpp:         '3732409018', 
+  foreignPassNum: 'HR467387',
+  foreignIssue:  '16.10.2020',
+  foreignExpiry:  '16.10.2030',
+  rnokpp:         '3163415578', 
   driverLicNum:   'ВHA 913511',
-  driverCats:     'B, C',
-  driverCatDate:  '22.01.2025',
-  driverAuthority:'ТСЦ 8041',
-  driverIssue:    '22.01.2025',
-  driverExpiry:   '22.01.2055',
-  taxVerifiedDate:'11.12.2026',
-  photoPension:   'https://i.postimg.cc/9MwVCT5b/image.png',
+  driverCats:     ' ',
+  driverCatDate:  ' ',
+  driverAuthority:' 1',
+  driverIssue:    ' ',
+  driverExpiry:   ' ',
+  taxVerifiedDate:' 19.12.2026 ',
+  photoPension:   'https://i.postimg.cc/bwPhK70Y/image.png',
   pensionNum:     '5416221113',
   pensionType:    'Соціальна пенсія, 3 гр., ЗАГАЛЬНЕ ЗАХВОРЮВАННЯ',
   pensionCaseNum: '912567241011',
@@ -1784,12 +1784,12 @@ var USER = {
    Порядок рядків визначає порядок карток у каруселі!
 ================================================================ */
 var CARDS = {
-  passport:   true,
+  passport:   false,
   foreign:    true,
   rnokpp:     true,
   driver:     false,
   edoc:       true,
-  pension:    true,
+  pension:    false,
   birthAct:   true,
   management: true
 };
@@ -1814,69 +1814,107 @@ var BIRTH_ACTS = [
   {
     recordNumber: '749',
     recordAuthority: 'Перший Суворовський відділ реєстрації актів цивільного стану Одеського міського управління юстиції',
-    recordDate: '15.06.2024',
+    recordDate: '11.07.2011',
     child: {
-      lastName: 'КРАВЧУК',
-      firstName: 'СОФІЯ',
-      patronymic: 'ДМИТРІВНА',
-      sex: 'Жіноча',
-      dob: '15.06.2024',
-      birthPlace: 'Україна, місто Одеса',
-      citizenship: 'Громадянка України'
-    },
-    father: {
-      lastName: 'КРАВЧУК',
-      firstName: 'ДМИТРО',
-      patronymic: 'ОЛЕКСІЙОВИЧ',
-      citizenship: 'Громадянин України',
-      rnokpp: '3732409018',
-      dob: '10.03.2000'
-    },
-    mother: {
-      lastName: 'КРАВЧУК',
-      firstName: 'ОЛЕНА',
-      patronymic: 'ІГОРІВНА',
-      citizenship: 'Громадянка України',
-      rnokpp: '3456789012',
-      dob: '05.08.1998'
-    },
-    certificates: [
-      { series: 'І', number: 'ЖД 002671', issueDate: '20.06.2024' }
-    ]
-  },
-  {
-    recordNumber: '1124',
-    recordAuthority: 'Другий Суворовський відділ реєстрації актів цивільного стану Одеського міського управління юстиції',
-    recordDate: '02.09.2026',
-    child: {
-      lastName: 'КРАВЧУК',
+      lastName: 'БОНДАРЄВ',
       firstName: 'МАКСИМ',
-      patronymic: 'ДМИТРОВИЧ',
+      patronymic: 'АРТЕМОВИЧ',
       sex: 'Чоловіча',
-      dob: '02.09.2026',
+      dob: '03.07.2011',
       birthPlace: 'Україна, місто Одеса',
       citizenship: 'Громадянин України'
     },
     father: {
-      lastName: 'КРАВЧУК',
-      firstName: 'ДМИТРО',
-      patronymic: 'ОЛЕКСІЙОВИЧ',
+      lastName: 'БОНДАРЄВ',
+      firstName: 'АРТЕМ',
+      patronymic: 'МИКОЛАЙОВИЧ',
       citizenship: 'Громадянин України',
-      rnokpp: '3732409018',
-      dob: '10.03.2000'
+      rnokpp: '3163415578',
+      dob: '11.08.1986'
     },
     mother: {
-      lastName: 'КРАВЧУК',
-      firstName: 'ОЛЕНА',
-      patronymic: 'ІГОРІВНА',
+      lastName: 'БОНДАРЄВА',
+      firstName: 'ОКСАНА',
+      patronymic: 'ВОЛОДИМИРІВНА',
       citizenship: 'Громадянка України',
-      rnokpp: '3456789012',
-      dob: '05.08.1998'
+      rnokpp: ' ',
+      dob: '07.07.1985'
     },
     certificates: [
-      { series: 'І', number: 'ЖБ 003145', issueDate: '10.09.2026' }
+      { series: 'І-', number: 'ЖД 483650', issueDate: '11.07.2011' }
+    ]
+  },
+
+    
+  {
+    recordNumber: '1124',
+    recordAuthority: 'Другий Суворовський відділ реєстрації актів цивільного стану Одеського міського управління юстиції',
+    recordDate: '02.03.2014',
+    child: {
+      lastName: 'БОНДАРЄВ',
+      firstName: 'ОЛЕГ',
+      patronymic: 'АРТЕМОВИЧ',
+      sex: 'Чоловіча',
+      dob: '26.02.2014',
+      birthPlace: 'Україна, місто Одеса',
+      citizenship: 'Громадянин України'
+    },
+    father: {
+      lastName: 'БОНДАРЄВ',
+      firstName: 'АРТЕМ',
+      patronymic: 'МИКОЛАЙОВИЧ',
+      citizenship: 'Громадянин України',
+      rnokpp: '3163415578',
+      dob: '11.08.1986'
+    },
+    mother: {
+      lastName: 'БОНДАРЄВА',
+      firstName: 'ОКСАНА',
+      patronymic: 'ВОЛОДИМИРІВНА',
+      citizenship: 'Громадянка України',
+      rnokpp: '  ',
+      dob: '07.07.1985'
+    },
+    certificates: [
+      { series: 'І-', number: 'ЖД 227609', issueDate: '02.03.2014' }
+    ]
+  },
+
+    
+     {
+    recordNumber: '749',
+    recordAuthority: 'Перший Суворовський відділ реєстрації актів цивільного стану Одеського міського управління юстиції',
+    recordDate: '11.07.2011',
+    child: {
+      lastName: 'БОНДАРЄВА',
+      firstName: 'ОЛЕНА',
+      patronymic: 'АРТЕМІВНА',
+      sex: 'Жіноча',
+      dob: '24.09.2021',
+      birthPlace: 'Україна, місто Одеса',
+      citizenship: 'Громадянка України'
+    },
+    father: {
+      lastName: 'БОНДАРЄВ',
+      firstName: 'АРТЕМ',
+      patronymic: 'МИКОЛАЙОВИЧ',
+      citizenship: 'Громадянин України',
+      rnokpp: '3163415578',
+      dob: '11.08.1986'
+    },
+    mother: {
+      lastName: 'БОНДАРЄВА',
+      firstName: 'ОКСАНА',
+      patronymic: 'ВОЛОДИМИРІВНА',
+      citizenship: 'Громадянка України',
+      rnokpp: ' ',
+      dob: '07.07.1985'
+    },
+    certificates: [
+      { series: 'І-', number: 'ЖД 336288', issueDate: '28.09.2021' }
     ]
   }
+    
 ];
 
 var activeBirthIndex = 0;

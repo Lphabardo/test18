@@ -2258,7 +2258,9 @@ function generateCodesForIndex(idx) {
   var qrBox = document.getElementById('qrcode-' + idx);
   if (qrBox && typeof QRCode !== 'undefined') {
     qrBox.innerHTML = '';
-    new QRCode(qrBox, {text:'https://diia.gov.ua', width:170, height:170, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+   var qrText = 'https://diia.gov.ua';
+    if (idx === 7 && BIRTH_ACTS[0]) qrText = String(BIRTH_ACTS[0].codeValue || BIRTH_ACTS[0].record.number || '749');
+    new QRCode(qrBox, {text: qrText, width:170, height:170, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
   }
   var barEl = document.getElementById('barcode-' + idx);
   if (barEl && typeof JsBarcode !== 'undefined') {
@@ -2409,9 +2411,11 @@ var nums = [USER.passportNum, USER.foreignPassNum, USER.rnokpp, USER.driverLicNu
   else if (idx === 2) html = fiRnokpp();
   else if (idx === 3) html = fiDriver();
   else if (idx === 6) html = fiPension();
-else html = fiEdoc();
-  html += fiQrBlock();
+  else if (idx === 7) html = buildBirthFullInfoHtml(activeCardRef || makeBirthRef(0));
+  else html = fiEdoc();
+ if (idx !== 7) html += fiQrBlock();
   scroll.innerHTML = html;
+  if (idx === 7) renderBirthCodes(activeCardRef || makeBirthRef(0), 'qr');
 
   setTimeout(function(){
     var box = document.getElementById('fi-qr-container');

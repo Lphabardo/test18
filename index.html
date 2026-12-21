@@ -2849,9 +2849,11 @@ function closeBirthGroupScreen() {
   document.getElementById('birth-group-screen').style.display = 'none';
 }
 
-document.getElementById('birth-group-back-btn').addEventListener('click', closeBirthGroupScreen);
+var backBtn = document.getElementById('birth-group-back-btn');
+if (backBtn) backBtn.addEventListener('click', closeBirthGroupScreen);
 
-document.getElementById('birth-group-badge').addEventListener('click', function(e) {
+var badge = document.getElementById('birth-group-badge');
+if (badge) badge.addEventListener('click', function(e) {
   e.stopPropagation();
   if (BIRTH_ACTS.length >= 2) openBirthGroupScreen(0);
 });

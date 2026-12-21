@@ -1699,12 +1699,18 @@ document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textCont
 function populateBirthCard() {
   if (!BIRTH_ACTS.length) return;
   var item = BIRTH_ACTS[activeBirthIndex] || BIRTH_ACTS[0];
-  document.getElementById('birth-card-subtitle').textContent = 'Свідоцтва про народження';
-  document.getElementById('birth-card-dob').textContent = item.child.dob;
-  document.getElementById('birth-card-place').textContent = item.child.birthPlace;
-  document.getElementById('birth-card-lastname').textContent = item.child.lastName;
-  document.getElementById('birth-card-firstname').textContent = item.child.firstName;
-  document.getElementById('birth-card-patronymic').textContent = item.child.patronymic;
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  setText('birth-card-subtitle', 'Свідоцтва про народження');
+  setText('birth-card-dob', item.child.dob);
+  setText('birth-card-place', item.child.birthPlace);
+  setText('birth-card-lastname', item.child.lastName);
+  setText('birth-card-firstname', item.child.firstName);
+  setText('birth-card-patronymic', item.child.patronymic);
 
   var badge = document.getElementById('birth-group-badge');
   var countEl = document.getElementById('birth-group-count');

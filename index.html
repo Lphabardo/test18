@@ -2013,8 +2013,9 @@ function populateBirthCard() {
   // 2. Бейдж групи показуємо тільки якщо записів 2 або більше
   if (badge) {
     if (BIRTH_ACTS.length >= 2) {
-      badge.style.display = 'inline-flex';
-      badge.textContent = BIRTH_ACTS.length + ' записи';
+           badge.style.display = 'inline-flex';
+      var countEl = document.getElementById('birth-group-count');
+      if (countEl) countEl.textContent = BIRTH_ACTS.length;
     } else {
       badge.style.display = 'none';
     }

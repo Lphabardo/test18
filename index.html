@@ -210,7 +210,11 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 #birth-group-track .doc-header-title { font-size: 19px; }
 #birth-group-track .doc-last-name { font-size: 19px; }
 #birth-group-track .doc-first-name { font-size: 17px; }
-#birth-group-track .code-display-container { width: 220px; height: 220px; }
+#birth-group-track .code-display-container {
+  width: 240px;
+  height: 180px;
+  overflow: visible;
+}
 
 
     
@@ -264,7 +268,11 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 .timer-text{font-size:15px;color:#7a7a7a;text-align:center;margin-top:10px;}
 .code-display-container{width:220px;height:220px;display:flex;justify-content:center;align-items:center;background:#fff;margin-top:10px;}
 .qrcode-box{display:flex;justify-content:center;align-items:center;}
-.barcode-box{display:none;max-width:240px;height:85px;}
+.barcode-box {
+  max-width: 240px;
+  width: 100%;
+  height: 85px;
+}
 .back-controls-row{display:flex;gap:30px;justify-content:center;width:100%;margin-bottom:15px;}
 .control-item{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
 .control-btn-circle{width:54px;height:54px;border-radius:50%;display:flex;justify-content:center;align-items:center;border:none;}
@@ -2251,34 +2259,37 @@ function openBirthGroupScreen() {
       var qrB = cCard.querySelector('.qr-btn-el');
       var barB = cCard.querySelector('.bar-btn-el');
       if (ctrl.dataset.type === 'qr') {
-        qr.style.display = 'flex'; bar.style.display = 'none';
-        qrB.className = 'control-btn-circle btn-black qr-btn-el';
-        barB.className = 'control-btn-circle btn-gray bar-btn-el';
-      } else {
-        qr.style.display = 'none';
-        bar.style.display = 'block';
-        qrB.className = 'control-btn-circle btn-gray qr-btn-el';
-        barB.className = 'control-btn-circle btn-black bar-btn-el';
+  qr.style.setProperty('display', 'flex', 'important');
+  bar.style.setProperty('display', 'none', 'important');
+  qrB.className = 'control-btn-circle btn-black qr-btn-el';
+  barB.className = 'control-btn-circle btn-gray bar-btn-el';
+} else {
+        qr.style.setProperty('display', 'none', 'important');
+bar.style.setProperty('display', 'block', 'important');
+qrB.className = 'control-btn-circle btn-gray qr-btn-el';
+barB.className = 'control-btn-circle btn-black bar-btn-el';
 
-        var act = BIRTH_ACTS[cIdx];
-        var codeVal = String((act && act.recordNumber) || '').trim();
-        if (codeVal && typeof JsBarcode !== 'undefined') {
-          bar.innerHTML = '';
-          bar.removeAttribute('viewBox');
-          try {
-            JsBarcode(bar, codeVal, {
-              format: 'CODE128',
-              width: 2,
-              height: 70,
-              displayValue: true,
-              fontSize: 14,
-              margin: 4
-            });
-          } catch (err) {
-            console.warn('JsBarcode error (birth group):', err);
-          }
-        }
-        resetAndStartTimer();
+var act = BIRTH_ACTS[cIdx];
+var codeVal = String((act && act.recordNumber) || '').trim();
+if (codeVal && typeof JsBarcode !== 'undefined') {
+  bar.innerHTML = '';
+  bar.removeAttribute('viewBox');
+  bar.removeAttribute('width');
+  bar.removeAttribute('height');
+  try {
+    JsBarcode(bar, codeVal, {
+      format: 'CODE128',
+      width: 2,
+      height: 70,
+      displayValue: true,
+      fontSize: 14,
+      margin: 4
+    });
+  } catch (err) {
+    console.warn('JsBarcode birth group error:', err);
+  }
+}
+resetAndStartTimer();
       }
       return;
     }

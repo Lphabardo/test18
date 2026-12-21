@@ -3094,6 +3094,44 @@ function closeDiiaScanner() {
 
 
 
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  /* Свайп для закрытия полной информации акта о рождении */
+  var birthDragPanel = document.getElementById('birth-full-info-screen');
+  var birthDragTrigger = document.getElementById('birth-fi-header');
+  var birthStartY = 0, birthDeltaY = 0;
+  
+  if (birthDragTrigger && birthDragPanel) {
+    birthDragTrigger.addEventListener('touchstart', function(e){ 
+      birthStartY = e.touches[0].clientY; 
+      birthDragPanel.style.transition = 'none'; 
+    }, {passive:true});
+    
+    birthDragTrigger.addEventListener('touchmove', function(e){ 
+      birthDeltaY = e.touches[0].clientY - birthStartY; 
+      if (birthDeltaY > 0) birthDragPanel.style.transform = 'translateY(' + birthDeltaY + 'px)'; 
+    }, {passive:true});
+    
+    birthDragTrigger.addEventListener('touchend', function(){
+      if (birthDeltaY > 65) { 
+        closeBirthFullInfo(); 
+      } else { 
+        birthDragPanel.style.transition = 'transform 0.3s cubic-bezier(0.25,1,0.5,1)'; 
+        birthDragPanel.style.transform = 'translateY(0)'; 
+      }
+      birthStartY = 0; 
+      birthDeltaY = 0;
+    }, {passive:true});
+  }
+});
+    
+    
+
+
+    
+
+
 </script>
 </body>
 </html>

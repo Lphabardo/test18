@@ -192,6 +192,29 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 .doc-group-badge svg{width:16px;height:16px;}
 
 
+/* Flip внутри группы детей */
+#birth-group-track .flip-card-inner {
+  width: 300px !important;
+  height: 480px !important;
+  flex-shrink: 0;
+  margin: 0 10px;
+}
+#birth-group-track .passport-card-front,
+#birth-group-track .passport-card-back {
+  border-radius: 32px;
+}
+#birth-group-track .doc-header-title { font-size: 19px; }
+#birth-group-track .doc-last-name { font-size: 19px; }
+#birth-group-track .doc-first-name { font-size: 17px; }
+#birth-group-track .code-display-container { width: 180px; height: 180px; }
+
+
+    
+
+
+
+    
+
 
 /* Карточки внутри экрана группы */
 .birth-child-card {
@@ -1822,21 +1845,45 @@ function openBirthGroupScreen() {
   track.innerHTML = '';
   BIRTH_ACTS.forEach(function(item, i) {
     var card = document.createElement('div');
-    card.className = 'birth-child-card';
-    card.style.marginRight = '20px';
+    card.className = 'flip-card-inner';
+    card.dataset.index = 'birth-' + i;
     card.innerHTML =
-      '<h2 class="doc-header-title">Актовий запис про<br>народження моєї дитини</h2>' +
-      '<div class="doc-main-body"><div class="doc-fields">' +
-      '<div class="field-block"><span class="field-label">Свідоцтва про народження</span></div>' +
-      '<div class="field-block"><span class="field-label">Дата народження:</span><span class="field-value">' + item.child.dob + '</span></div>' +
-      '<div class="field-block"><span class="field-label">Місце народження:</span><span class="field-value">' + item.child.birthPlace + '</span></div>' +
-      '</div></div>' +
-      '<div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>' +
-      '<div class="doc-footer"><div class="doc-name-block">' +
-      '<span class="doc-last-name">' + item.child.lastName + '</span>' +
-      '<span class="doc-first-name">' + item.child.firstName + '</span>' +
-      '<span class="doc-first-name">' + item.child.patronymic + '</span>' +
-      '</div><button class="doc-menu-btn" data-birth-child="' + i + '"></button></div>';
+      '<div class="passport-card-front">' +
+        '<h2 class="doc-header-title">Актовий запис про<br>народження моєї дитини</h2>' +
+        '<div class="doc-main-body"><div class="doc-fields">' +
+          '<div class="field-block"><span class="field-label">Свідоцтва про народження</span></div>' +
+          '<div class="field-block"><span class="field-label">Дата народження:</span><span class="field-value">' + item.child.dob + '</span></div>' +
+          '<div class="field-block"><span class="field-label">Місце народження:</span><span class="field-value">' + item.child.birthPlace + '</span></div>' +
+        '</div></div>' +
+        '<div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>' +
+        '<div class="doc-footer">' +
+          '<div class="doc-name-block">' +
+            '<span class="doc-last-name">' + item.child.lastName + '</span>' +
+            '<span class="doc-first-name">' + item.child.firstName + '</span>' +
+            '<span class="doc-first-name">' + item.child.patronymic + '</span>' +
+          '</div>' +
+          '<button class="doc-menu-btn" data-birth-child="' + i + '"></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="passport-card-back">' +
+        '<div class="back-tap-zone">' +
+          '<div class="timer-text countdown-timer-el">Код діятиме ще 2:59 хв</div>' +
+          '<div class="code-display-container">' +
+            '<div class="qrcode-box" id="birth-qr-' + i + '"></div>' +
+            '<svg class="barcode-box" id="birth-bar-' + i + '"></svg>' +
+          '</div>' +
+          '<div class="back-controls-row">' +
+            '<div class="control-item" data-type="qr" data-birth-child="' + i + '">' +
+              '<button class="control-btn-circle btn-black qr-btn-el"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);" alt="QR"></button>' +
+              '<span>QR-код</span>' +
+            '</div>' +
+            '<div class="control-item" data-type="bar" data-birth-child="' + i + '">' +
+              '<button class="control-btn-circle btn-gray bar-btn-el"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;" alt="Barcode"></button>' +
+              '<span>Штрихкод</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     track.appendChild(card);
   });
 
@@ -1850,28 +1897,57 @@ function openBirthGroupScreen() {
 
   birthGroupIndex = 0;
   updateBirthGroupTransform(true);
-    updateTickerTime();
+  updateTickerTime();
   screen.style.display = 'block';
 
-
-/* Обработчики кликов на карточках группы */
-track.querySelectorAll('.doc-menu-btn').forEach(function(btn) {
-  btn.addEventListener('click', function(e) {
-    e.stopPropagation();
-    var idx = parseInt(btn.dataset.birthChild);
-    showToast('Меню для ребёнка ' + (idx + 1));
+  /* Переворот + меню + QR/BAR на вложенных карточках */
+  track.addEventListener('click', function(e) {
+    var menuBtn = e.target.closest('.doc-menu-btn');
+    if (menuBtn) {
+      e.stopPropagation();
+      var idx = parseInt(menuBtn.dataset.birthChild);
+      showToast('Меню для дитини ' + (idx + 1));
+      return;
+    }
+    var ctrl = e.target.closest('.control-item');
+    if (ctrl) {
+      e.stopPropagation();
+      var cIdx = parseInt(ctrl.dataset.birthChild);
+      var cCard = track.children[cIdx];
+      var qr = cCard.querySelector('.qrcode-box');
+      var bar = cCard.querySelector('.barcode-box');
+      var qrB = cCard.querySelector('.qr-btn-el');
+      var barB = cCard.querySelector('.bar-btn-el');
+      if (ctrl.dataset.type === 'qr') {
+        qr.style.display = 'flex'; bar.style.display = 'none';
+        qrB.className = 'control-btn-circle btn-black qr-btn-el';
+        barB.className = 'control-btn-circle btn-gray bar-btn-el';
+      } else {
+        qr.style.display = 'none'; bar.style.display = 'block';
+        qrB.className = 'control-btn-circle btn-gray qr-btn-el';
+        barB.className = 'control-btn-circle btn-black bar-btn-el';
+        if (!bar.dataset.done && typeof JsBarcode !== 'undefined') {
+          try { JsBarcode(bar, BIRTH_ACTS[cIdx].recordNumber, {format:'CODE128',width:2,height:75,displayValue:true,fontSize:14}); bar.dataset.done='1'; } catch(err){}
+        }
+      }
+      return;
+    }
+    var inner = e.target.closest('.flip-card-inner');
+    if (inner) {
+      inner.classList.toggle('flipped');
+      if (inner.classList.contains('flipped')) {
+        var qrBox = inner.querySelector('.qrcode-box');
+        var childIdx = parseInt(inner.dataset.index.replace('birth-',''));
+        if (qrBox && typeof QRCode !== 'undefined' && !qrBox.dataset.done) {
+          new QRCode(qrBox, {text: BIRTH_ACTS[childIdx].recordNumber, width:150, height:150, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+          qrBox.dataset.done = '1';
+        }
+        resetAndStartTimer();
+      }
+    }
   });
-});
-
-track.querySelectorAll('.birth-child-card').forEach(function(card) {
-  card.addEventListener('click', function(e) {
-    if (e.target.closest('.doc-menu-btn')) return;
-    card.classList.toggle('flipped');
-  });
-});
-
-    
 }
+    
 
 function updateBirthGroupTransform(animate) {
   var track = document.getElementById('birth-group-track');

@@ -1993,6 +1993,7 @@ function populateUserData() {
 
 function populateBirthCard() {
   if (!BIRTH_ACTS.length) return;
+  
   var first = BIRTH_ACTS[0];
   document.getElementById('birth-card-subtitle').textContent = first.docSubtitle || 'Свідоцтва про народження';
   document.getElementById('birth-card-dob').textContent = first.child.dob;
@@ -2002,19 +2003,24 @@ function populateBirthCard() {
   document.getElementById('birth-card-patronymic').textContent = first.child.patronymic;
 
   var badge = document.getElementById('birth-group-badge');
-  var countEl = document.getElementById('birth-group-count');
   var menuBtn = document.getElementById('birth-card-menu-btn');
 
-  if (BIRTH_ACTS.length >= 2) {
-    badge.style.display = 'inline-flex';
-    countEl.textContent = BIRTH_ACTS.length;
-    menuBtn.style.display = 'none';
-  } else {
-    badge.style.display = 'none';
-    menuBtn.style.display = 'flex';
+  // 1. Кнопка меню (...) завжди видна
+  if (menuBtn) {
+    menuBtn.style.display = '';
+  }
+
+  // 2. Бейдж групи показуємо тільки якщо записів 2 або більше
+  if (badge) {
+    if (BIRTH_ACTS.length >= 2) {
+      badge.style.display = 'inline-flex';
+      badge.textContent = BIRTH_ACTS.length + ' записи';
+    } else {
+      badge.style.display = 'none';
+    }
   }
 }
-
+    
 
 
     

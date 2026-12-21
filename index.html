@@ -2077,8 +2077,13 @@ function openBirthFullInfo(childIndex) {
   updateTickerTime();
 
   var screen = document.getElementById('birth-full-info-screen');
+  screen.style.transition = 'none';
+  screen.style.transform = 'translateY(100%)';
   screen.classList.add('open');
-  screen.style.transform = 'translateY(0)';
+  requestAnimationFrame(function() {
+    screen.style.transition = 'transform 0.4s cubic-bezier(0.25,1,0.5,1)';
+    screen.style.transform = 'translateY(0)';
+  });
 
   setTimeout(function() {
     var qrBox = document.getElementById('birth-fi-qr');
@@ -2096,72 +2101,12 @@ function openBirthFullInfo(childIndex) {
     if (barBtn) barBtn.onclick = function(){ switchBirthCode('bar'); };
   }, 100);
 
-
-
-
-
-  // --- АГРЕССИВНЫЙ СВАЙП (ГАРАНТИРОВАННО РАБОТАЕТ) ---
-  (function initHardSwipe() {
-    var panel = document.getElementById('birth-full-info-screen');
-    var header = document.getElementById('birth-fi-header');
-    if (!panel || !header) return;
-
-    var startY = 0;
-    var currentY = 0;
-    var isDragging = false;
-
-    // Начало касания
-    header.addEventListener('touchstart', function(e) {
-      startY = e.touches[0].clientY;
-      isDragging = true;
-      panel.style.transition = 'none'; // Мгновенная реакция
-    }, {passive: false}); // passive: false позволяет делать preventDefault
-
-    // Движение
-    header.addEventListener('touchmove', function(e) {
-      if (!isDragging) return;
-      
-      var touchY = e.touches[0].clientY;
-      var diff = touchY - startY;
-      
-      // Если тянем ВНИЗ (diff > 0)
-      if (diff > 0) {
-        // БЛОКИРУЕМ стандартный скролл браузера!
-        if (e.cancelable) e.preventDefault(); 
-        
-        currentY = diff;
-        panel.style.transform = 'translateY(' + currentY + 'px)';
-      }
-    }, {passive: false});
-
-    // Конец касания
-    header.addEventListener('touchend', function() {
-      if (!isDragging) return;
-      isDragging = false;
-
-      // Если потянули больше чем на 80px — закрываем
-      if (currentY > 80) {
-        closeBirthFullInfo();
-      } else {
-        // Иначе возвращаем назад с анимацией
-        panel.style.transition = 'transform 0.3s cubic-bezier(0.25,1,0.5,1)';
-        panel.style.transform = 'translateY(0)';
-      }
-      currentY = 0;
-    });
-  })();
-  // --- КОНЕЦ АГРЕССИВНОГО СВАЙПА ---
-
     
     
 }
 
 
 
-
-
-
-    
 
 
 
@@ -2782,6 +2727,28 @@ document.getElementById('fi-copy-num-btn').addEventListener('click', function(){
   copyToClipboard(document.getElementById('fi-main-num').textContent);
 });
 
+
+    function closeBirthFullInfo() {
+  var screen = document.getElementById('birth-full-info-screen');
+  if (!screen) return;
+  screen.style.transition = 'transform 0.35s cubic-bezier(0.25,1,0.5,1)';
+  screen.style.transform = 'translateY(100%)';
+  screen.classList.remove('open');
+}
+
+
+
+function closeBirthFullInfo() {
+  var screen = document.getElementById('birth-full-info-screen');
+  if (!screen) return;
+  screen.style.transition = 'transform 0.35s cubic-bezier(0.25,1,0.5,1)';
+  screen.style.transform = 'translateY(100%)';
+  screen.classList.remove('open');
+}
+
+
+    
+
 /* Drag-to-close */
 var dragPanel = document.getElementById('full-info-screen');
 var dragTrigger = document.getElementById('fi-header-trigger');
@@ -2794,19 +2761,56 @@ dragTrigger.addEventListener('touchend', function(){
   startY = 0; deltaY = 0;
 }, {passive:true});
 
-    /* Свайп для закрытия полной информации акта о рождении */
-var birthDragPanel = document.getElementById('birth-full-info-screen');
-var birthDragTrigger = document.getElementById('birth-fi-header');
-var birthStartY = 0, birthDeltaY = 0;
-if (birthDragTrigger && birthDragPanel) {
-  birthDragTrigger.addEventListener('touchstart', function(e){ birthStartY = e.touches[0].clientY; birthDragPanel.style.transition = 'none'; }, {passive:true});
-  birthDragTrigger.addEventListener('touchmove', function(e){ birthDeltaY = e.touches[0].clientY - birthStartY; if (birthDeltaY > 0) birthDragPanel.style.transform = 'translateY(' + birthDeltaY + 'px)'; }, {passive:true});
-  birthDragTrigger.addEventListener('touchend', function(){
-    if (birthDeltaY > 65) { closeBirthFullInfo(); }
-    else { birthDragPanel.style.transition = 'transform 0.3s cubic-bezier(0.25,1,0.5,1)'; birthDragPanel.style.transform = 'translateY(0)'; }
-    birthStartY = 0; birthDeltaY = 0;
-  }, {passive:true});
-}
+
+
+
+
+
+(function initBirthFullInfoSwipe() {
+  var panel = document.getElementById('birth-full-info-screen');
+  var header = document.getElementById('birth-fi-header');
+  if (!panel || !header) return;
+
+  var startY = 0;
+  var deltaY = 0;
+  var dragging = false;
+
+  header.addEventListener('touchstart', function(e) {
+    if (!panel.classList.contains('open')) return;
+    startY = e.touches[0].clientY;
+    deltaY = 0;
+    dragging = true;
+    panel.style.transition = 'none';
+  }, { passive: true });
+
+  header.addEventListener('touchmove', function(e) {
+    if (!dragging) return;
+    var diff = e.touches[0].clientY - startY;
+    if (diff > 0) {
+      if (e.cancelable) e.preventDefault();
+      deltaY = diff;
+      panel.style.transform = 'translateY(' + deltaY + 'px)';
+    }
+  }, { passive: false });
+
+  header.addEventListener('touchend', function() {
+    if (!dragging) return;
+    dragging = false;
+    if (deltaY > 80) {
+      closeBirthFullInfo();
+    } else {
+      panel.style.transition = 'transform 0.3s cubic-bezier(0.25,1,0.5,1)';
+      panel.style.transform = 'translateY(0)';
+    }
+    startY = 0;
+    deltaY = 0;
+  }, { passive: true });
+})();
+
+
+
+
+    
 
 /* ---- ПОБУДОВА КОНТЕНТУ FULL INFO ---- */
 var fiCurrentIdx = 0;
@@ -3120,6 +3124,12 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('btnDel').addEventListener('click', deleteNum);
   updateTickerTime();
   applyCardsConfig();
+
+    var birthCloseBtn = document.getElementById('birth-fi-close-btn');
+if (birthCloseBtn) {
+  birthCloseBtn.addEventListener('click', closeBirthFullInfo);
+}
+    
   
 });
 

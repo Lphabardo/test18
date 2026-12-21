@@ -210,7 +210,7 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 #birth-group-track .doc-header-title { font-size: 19px; }
 #birth-group-track .doc-last-name { font-size: 19px; }
 #birth-group-track .doc-first-name { font-size: 17px; }
-#birth-group-track .code-display-container { width: 180px; height: 180px; }
+#birth-group-track .code-display-container { width: 220px; height: 220px; }
 
 
     
@@ -2152,9 +2152,12 @@ function openBirthGroupScreen() {
         qr.style.display = 'none'; bar.style.display = 'block';
         qrB.className = 'control-btn-circle btn-gray qr-btn-el';
         barB.className = 'control-btn-circle btn-black bar-btn-el';
-        if (!bar.dataset.done && typeof JsBarcode !== 'undefined') {
-          try { JsBarcode(bar, BIRTH_ACTS[cIdx].recordNumber, {format:'CODE128',width:2,height:75,displayValue:true,fontSize:14}); bar.dataset.done='1'; } catch(err){}
-        }
+        if (typeof JsBarcode !== 'undefined') {
+  try {
+    bar.innerHTML = '';
+    JsBarcode(bar, BIRTH_ACTS[cIdx].recordNumber, {format:'CODE128',width:2,height:75,displayValue:true,fontSize:14,margin:0});
+  } catch(err){}
+}
       }
       return;
     }

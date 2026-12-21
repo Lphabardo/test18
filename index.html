@@ -1810,6 +1810,101 @@ document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textCont
 
 
 
+/* ===== ЕКРАН ГРУПИ: АКТОВІ ЗАПИСИ ДІТЕЙ ===== */
+var birthGroupIndex = 0;
+
+function openBirthGroupScreen() {
+  var screen = document.getElementById('birth-group-screen');
+  var track = document.getElementById('birth-group-track');
+  var dots = document.getElementById('birth-group-dots');
+  if (!screen || !track) return;
+
+  track.innerHTML = '';
+  BIRTH_ACTS.forEach(function(item, i) {
+    var card = document.createElement('div');
+    card.className = 'birth-child-card';
+    card.style.marginRight = '16px';
+    card.innerHTML =
+      '<h2 class="doc-header-title">Актовий запис про<br>народження моєї дитини</h2>' +
+      '<div class="doc-main-body"><div class="doc-fields">' +
+      '<div class="field-block"><span class="field-label">Свідоцтва про народження</span></div>' +
+      '<div class="field-block"><span class="field-label">Дата народження:</span><span class="field-value">' + item.child.dob + '</span></div>' +
+      '<div class="field-block"><span class="field-label">Місце народження:</span><span class="field-value">' + item.child.birthPlace + '</span></div>' +
+      '</div></div>' +
+      '<div class="doc-status-ticker"><div class="ticker-wrap"><span class="ticker-text">Документ оновлено • Актуально</span></div></div>' +
+      '<div class="doc-footer"><div class="doc-name-block">' +
+      '<span class="doc-last-name">' + item.child.lastName + '</span>' +
+      '<span class="doc-first-name">' + item.child.firstName + '</span>' +
+      '<span class="doc-first-name">' + item.child.patronymic + '</span>' +
+      '</div><button class="doc-menu-btn" data-birth-child="' + i + '"></button></div>';
+    track.appendChild(card);
+  });
+
+  dots.innerHTML = '';
+  BIRTH_ACTS.forEach(function(_, i) {
+    var d = document.createElement('div');
+    d.className = 'c-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function(){ jumpBirthGroup(i); });
+    dots.appendChild(d);
+  });
+
+  birthGroupIndex = 0;
+  updateBirthGroupTransform(true);
+  screen.style.display = 'block';
+}
+
+function updateBirthGroupTransform(animate) {
+  var track = document.getElementById('birth-group-track');
+  if (!track) return;
+  var card = track.querySelector('.birth-child-card');
+  if (!card) return;
+  var w = card.offsetWidth + 16;
+  track.style.transition = animate ? 'transform 0.35s cubic-bezier(0.25,0.8,0.25,1)' : 'none';
+  track.style.transform = 'translateX(' + (-birthGroupIndex * w) + 'px)';
+  var dots = document.querySelectorAll('#birth-group-dots .c-dot');
+  dots.forEach(function(d, i){ d.classList.toggle('active', i === birthGroupIndex); });
+}
+
+function jumpBirthGroup(i) {
+  birthGroupIndex = Math.max(0, Math.min(BIRTH_ACTS.length - 1, i));
+  updateBirthGroupTransform(true);
+}
+
+function closeBirthGroupScreen() {
+  var s = document.getElementById('birth-group-screen');
+  if (s) s.style.display = 'none';
+}
+
+/* Кнопка "←" на екрані групи */
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.id === 'birth-group-back-btn') closeBirthGroupScreen();
+});
+
+/* Свайп на екрані групи */
+(function() {
+  var vp = document.getElementById('birth-group-viewport');
+  if (!vp) return;
+  var startX = 0;
+  vp.addEventListener('touchstart', function(e){ startX = e.changedTouches[0].clientX; }, {passive:true});
+  vp.addEventListener('touchend', function(e){
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0 && birthGroupIndex < BIRTH_ACTS.length - 1) jumpBirthGroup(birthGroupIndex + 1);
+      if (diff < 0 && birthGroupIndex > 0) jumpBirthGroup(birthGroupIndex - 1);
+    }
+  }, {passive:true});
+})();
+
+
+    
+
+
+    
+
+
+
+    
+
     /* ===== КАРТКА 7: АКТОВИЙ ЗАПИС ПРО НАРОДЖЕННЯ ===== */
 function populateBirthCard() {
   if (!BIRTH_ACTS.length) return;
@@ -2041,6 +2136,11 @@ carouselWin.addEventListener('touchend', function(e){
 
 /* ---- FLIP — делегування подій ---- */
 document.getElementById('document-carousel-track').addEventListener('click', function(e){
+
+      /* Клік по бейджу групи — відкриває екран дітей */
+  var badge = e.target.closest('#birth-group-badge');
+  if (badge) { e.stopPropagation(); openBirthGroupScreen(); return; }
+    
   /* Кнопка меню */
   var menuBtn = e.target.closest('.doc-menu-btn');
   if (menuBtn) { e.stopPropagation(); openBottomSheet(parseInt(menuBtn.dataset.cardidx)); return; }

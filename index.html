@@ -1946,6 +1946,73 @@ document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textCont
 
 
 
+    function flipBirthCard(childIdx, type) {
+  var track = document.getElementById('birth-group-track');
+  var card = track.children[childIdx];
+  if (!card) return;
+
+  // Если карточка не перевёрнута — переворачиваем
+  if (!card.classList.contains('flipped')) {
+    card.classList.add('flipped');
+    resetAndStartTimer();
+    setTimeout(function() {
+      var qr = card.querySelector('.qrcode-box');
+      var bar = card.querySelector('.barcode-box');
+      var qrB = card.querySelector('.qr-btn-el');
+      var barB = card.querySelector('.bar-btn-el');
+      
+      if (type === 'qr') {
+        qr.style.display = 'flex'; bar.style.display = 'none';
+        qrB.className = 'control-btn-circle btn-black qr-btn-el';
+        barB.className = 'control-btn-circle btn-gray bar-btn-el';
+        if (!qr.dataset.done && typeof QRCode !== 'undefined') {
+          new QRCode(qr, {text: BIRTH_ACTS[childIdx].recordNumber, width:150, height:150, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+          qr.dataset.done = '1';
+        }
+      } else {
+        qr.style.display = 'none'; bar.style.display = 'block';
+        qrB.className = 'control-btn-circle btn-gray qr-btn-el';
+        barB.className = 'control-btn-circle btn-black bar-btn-el';
+        if (typeof JsBarcode !== 'undefined') {
+          bar.innerHTML = '';
+          JsBarcode(bar, BIRTH_ACTS[childIdx].recordNumber, {format:'CODE128',width:2,height:60,displayValue:true,fontSize:12,margin:0});
+        }
+      }
+    }, 300);
+  } else {
+    // Уже перевёрнута — просто переключаем вид кода
+    var qr = card.querySelector('.qrcode-box');
+    var bar = card.querySelector('.barcode-box');
+    var qrB = card.querySelector('.qr-btn-el');
+    var barB = card.querySelector('.bar-btn-el');
+    
+    if (type === 'qr') {
+      qr.style.display = 'flex'; bar.style.display = 'none';
+      qrB.className = 'control-btn-circle btn-black qr-btn-el';
+      barB.className = 'control-btn-circle btn-gray bar-btn-el';
+    } else {
+      qr.style.display = 'none'; bar.style.display = 'block';
+      qrB.className = 'control-btn-circle btn-gray qr-btn-el';
+      barB.className = 'control-btn-circle btn-black bar-btn-el';
+    }
+  }
+}
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
 
     
 
@@ -2573,10 +2640,31 @@ document.getElementById('sheet-overlay').addEventListener('click', function(e){
   if (e.target === this) closeBottomSheet();
 });
 document.getElementById('sheet-close-btn').addEventListener('click', closeBottomSheet);
-document.getElementById('sheet-fullinfo-btn').addEventListener('click', openFullInfoScreen);
+document.getElementById('sheet-fullinfo-btn').addEventListener('click', function() {
+  if (activeSheetCardIdx === 7) {
+    closeBottomSheet();
+    openBirthFullInfo(activeBirthChildIndex);
+  } else {
+    openFullInfoScreen();
+  }
+});
 document.getElementById('sheet-translate-btn').addEventListener('click', toggleCardLanguage);
-document.getElementById('sheet-qr-btn').addEventListener('click', function(){ handleMenuCodeClick('qr'); });
-document.getElementById('sheet-bar-btn').addEventListener('click', function(){ handleMenuCodeClick('bar'); });
+document.getElementById('sheet-qr-btn').addEventListener('click', function(){
+  if (activeSheetCardIdx === 7) {
+    closeBottomSheet();
+    flipBirthCard(activeBirthChildIndex, 'qr');
+  } else {
+    handleMenuCodeClick('qr');
+  }
+});
+document.getElementById('sheet-bar-btn').addEventListener('click', function(){
+  if (activeSheetCardIdx === 7) {
+    closeBottomSheet();
+    flipBirthCard(activeBirthChildIndex, 'bar');
+  } else {
+    handleMenuCodeClick('bar');
+  }
+});
 
 /* ---- ПЕРЕКЛАД ---- */
 function toggleCardLanguage() {

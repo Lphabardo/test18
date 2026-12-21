@@ -1952,10 +1952,44 @@ function populateUserData() {
     var idx2 = parseInt(card.dataset.index);
     var ph = card.querySelector('.doc-photo');
     if (ph && photoMap[idx2]) { ph.src = photoMap[idx2]; ph.alt = USER.firstName; }
+      
+      
+});
 
+  document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
+  document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
+  document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });
+  document.querySelectorAll('.doc-lastname').forEach(function(el){ el.textContent = USER.lastName; });
+  document.querySelectorAll('.doc-firstname').forEach(function(el){ el.textContent = USER.firstName; });
+  document.querySelectorAll('.doc-patronymic').forEach(function(el){ el.textContent = USER.patronymic; });
+  document.querySelectorAll('.doc-fn-pat').forEach(function(el){ el.textContent = USER.firstName + ' ' + USER.patronymic; });
+  document.querySelectorAll('.doc-foreign-num').forEach(function(el){ el.textContent = USER.foreignPassNum; });
+  document.querySelectorAll('.doc-foreign-expiry').forEach(function(el){ el.textContent = USER.foreignExpiry; });
+  document.querySelectorAll('.doc-rnokpp').forEach(function(el){ el.textContent = USER.rnokpp; });
+  document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
+  document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
+  document.querySelectorAll('.doc-pension-num').forEach(function(el){ el.textContent = USER.pensionNum; });
+  document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textContent = USER.pensionType; });
 
+  /* Картка 1 — прізвище/ім'я для перекладу */
+  var f1 = document.getElementById('front-1');
+  if (f1) {
+    var ln1 = f1.querySelector('.doc-last-name');
+    var fn1 = f1.querySelector('.doc-first-name');
+    if (ln1) { ln1.dataset.uk = USER.lastName; ln1.dataset.en = USER.lastNameEn; ln1.textContent = USER.lastName; }
+    if (fn1) { fn1.dataset.uk = USER.firstName; fn1.dataset.en = USER.firstNameEn; fn1.textContent = USER.firstName; }
+  }
+  /* Картка 3 — права */
+  var f3 = document.getElementById('front-3');
+  if (f3) {
+    var ln3 = f3.querySelector('.doc-last-name');
+    var fn3 = f3.querySelector('.doc-first-name');
+    if (ln3) { ln3.dataset.uk = USER.lastName; ln3.dataset.en = USER.lastNameEn; ln3.textContent = USER.lastName; }
+    if (fn3) { fn3.dataset.uk = USER.firstName + ' ' + USER.patronymic; fn3.dataset.en = USER.firstNameEn; fn3.textContent = USER.firstName + ' ' + USER.patronymic; }
+  }
 
-
+  populateBirthCard();
+}
 
 function populateBirthCard() {
   if (!BIRTH_ACTS.length) return;
@@ -1980,52 +2014,6 @@ function populateBirthCard() {
     menuBtn.style.display = 'flex';
   }
 }
-
-      
-      
-    
-  });
-
-
-
-    
-  document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
-  document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
-  document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });
-  document.querySelectorAll('.doc-lastname').forEach(function(el){ el.textContent = USER.lastName; });
-  document.querySelectorAll('.doc-firstname').forEach(function(el){ el.textContent = USER.firstName; });
-  document.querySelectorAll('.doc-patronymic').forEach(function(el){ el.textContent = USER.patronymic; });
-  document.querySelectorAll('.doc-fn-pat').forEach(function(el){ el.textContent = USER.firstName + ' ' + USER.patronymic; });
-  document.querySelectorAll('.doc-foreign-num').forEach(function(el){ el.textContent = USER.foreignPassNum; });
-  document.querySelectorAll('.doc-foreign-expiry').forEach(function(el){ el.textContent = USER.foreignExpiry; });
-  document.querySelectorAll('.doc-rnokpp').forEach(function(el){ el.textContent = USER.rnokpp; });
-  document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
-  document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
-  document.querySelectorAll('.doc-pension-num').forEach(function(el){ el.textContent = USER.pensionNum; });
-document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textContent = USER.pensionType; });
-
-  /* Картка 1 — прізвище/ім'я для перекладу */
-  var f1 = document.getElementById('front-1');
-  if (f1) {
-    var ln1 = f1.querySelector('.doc-last-name');
-    var fn1 = f1.querySelector('.doc-first-name');
-    if (ln1) { ln1.dataset.uk = USER.lastName; ln1.dataset.en = USER.lastNameEn; ln1.textContent = USER.lastName; }
-    if (fn1) { fn1.dataset.uk = USER.firstName; fn1.dataset.en = USER.firstNameEn; fn1.textContent = USER.firstName; }
-  }
-  /* Картка 3 — права */
-  var f3 = document.getElementById('front-3');
-  if (f3) {
-    var ln3 = f3.querySelector('.doc-last-name');
-    var fn3 = f3.querySelector('.doc-first-name');
-    if (ln3) { ln3.dataset.uk = USER.lastName; ln3.dataset.en = USER.lastNameEn; ln3.textContent = USER.lastName; }
-    if (fn3) { fn3.dataset.uk = USER.firstName + ' ' + USER.patronymic; fn3.dataset.en = USER.firstNameEn; fn3.textContent = USER.firstName + ' ' + USER.patronymic; }
-  }
-}
-
-
-
-
-
 
 
 
@@ -2262,15 +2250,23 @@ function generateCodesForIndex(idx) {
   var qrBox = document.getElementById('qrcode-' + idx);
   var barEl = document.getElementById('barcode-' + idx);
 
-  if (qrBox && typeof QRCode !== 'undefined' && (idx === 7 || !codesGenerated[idx])) {
-    var qrVal = 'https://diia.gov.ua';
-    if (idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]) {
-      qrVal = String(BIRTH_ACTS[0].codeValue || (BIRTH_ACTS[0].record && BIRTH_ACTS[0].record.number) || '749');
-    }
+  if (idx !== 7 && codesGenerated[idx]) return;
+
+  var codeVal = USER.passportNum;
+  var qrText = 'https://diia.gov.ua';
+
+  if (idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]) {
+    var ref = (activeCardRef && activeCardRef.scope === 'birthAct') ? activeCardRef : makeBirthRef(0);
+    var item = getBirthActItem(ref) || BIRTH_ACTS[0];
+    codeVal = String(item.codeValue || (item.record && item.record.number) || '749');
+    qrText = codeVal;
+  }
+
+  if (qrBox && typeof QRCode !== 'undefined') {
     qrBox.innerHTML = '';
     qrBox.style.display = 'flex';
     new QRCode(qrBox, {
-      text: qrVal,
+      text: qrText,
       width: 170,
       height: 170,
       colorDark: '#000',
@@ -2279,12 +2275,10 @@ function generateCodesForIndex(idx) {
     });
   }
 
-  if (barEl && typeof JsBarcode !== 'undefined' && (idx === 7 || !codesGenerated[idx])) {
-    var barVal = idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]
-      ? String((BIRTH_ACTS[0].record && BIRTH_ACTS[0].record.number) || BIRTH_ACTS[0].codeValue || '749')
-      : USER.passportNum;
+  if (barEl && typeof JsBarcode !== 'undefined') {
+    barEl.innerHTML = '';
     try {
-      JsBarcode(barEl, barVal, {
+      JsBarcode(barEl, codeVal, {
         format: 'CODE128',
         width: 2,
         height: 75,
@@ -2294,7 +2288,7 @@ function generateCodesForIndex(idx) {
         background: '#fff'
       });
     } catch (e) {}
-    if (idx !== 7) barEl.style.display = 'none';
+    barEl.style.display = 'none';
   }
 
   codesGenerated[idx] = true;

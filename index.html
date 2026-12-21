@@ -2085,22 +2085,42 @@ function openBirthFullInfo(childIndex) {
     screen.style.transform = 'translateY(0)';
   });
 
-  setTimeout(function() {
+setTimeout(function() {
     var qrBox = document.getElementById('birth-fi-qr');
+    var barEl = document.getElementById('birth-fi-bar');
+
     if (qrBox && typeof QRCode !== 'undefined') {
       qrBox.innerHTML = '';
-      new QRCode(qrBox, {text: item.recordNumber, width:180, height:180, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+      new QRCode(qrBox, {
+        text: String(item.recordNumber),
+        width: 180,
+        height: 180,
+        colorDark: '#000',
+        colorLight: '#fff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
     }
-    var barEl = document.getElementById('birth-fi-bar');
+
     if (barEl && typeof JsBarcode !== 'undefined') {
-      JsBarcode(barEl, item.recordNumber, {format:'CODE128', width:2, height:70, displayValue:true, fontSize:13});
+      barEl.innerHTML = '';
+      barEl.removeAttribute('viewBox');
+      JsBarcode(barEl, String(item.recordNumber), {
+        format: 'CODE128',
+        width: 2,
+        height: 70,
+        displayValue: true,
+        fontSize: 13,
+        margin: 4
+      });
     }
+
+    switchBirthCode('qr');
+
     var qrBtn = document.getElementById('birth-qr-switch');
     var barBtn = document.getElementById('birth-bar-switch');
-    if (qrBtn) qrBtn.onclick = function(){ switchBirthCode('qr'); };
-    if (barBtn) barBtn.onclick = function(){ switchBirthCode('bar'); };
+    if (qrBtn) qrBtn.onclick = function() { switchBirthCode('qr'); };
+    if (barBtn) barBtn.onclick = function() { switchBirthCode('bar'); };
   }, 100);
-
     
     
 }
@@ -2787,6 +2807,32 @@ function closeBirthFullInfo() {
 }
 
 
+
+
+function switchBirthCode(type) {
+  var qr = document.getElementById('birth-fi-qr');
+  var bar = document.getElementById('birth-fi-bar');
+  var qrBtn = document.getElementById('birth-qr-switch');
+  var barBtn = document.getElementById('birth-bar-switch');
+  if (!qr || !bar || !qrBtn || !barBtn) return;
+
+  if (type === 'qr') {
+    qr.style.display = 'flex';
+    bar.style.display = 'none';
+    qrBtn.className = 'control-btn-circle btn-black';
+    barBtn.className = 'control-btn-circle btn-gray';
+  } else {
+    qr.style.display = 'none';
+    bar.style.display = 'block';
+    qrBtn.className = 'control-btn-circle btn-gray';
+    barBtn.className = 'control-btn-circle btn-black';
+  }
+}
+
+    
+
+    
+
     
 
 /* Drag-to-close */
@@ -2873,23 +2919,29 @@ else html = fiEdoc();
   html += fiQrBlock();
   scroll.innerHTML = html;
 
-  setTimeout(function(){
+ setTimeout(function(){
     var box = document.getElementById('fi-qr-container');
-    if (box && !box.hasChildNodes() && typeof QRCode !== 'undefined') {
+    if (box && typeof QRCode !== 'undefined') {
+      box.innerHTML = '';
       new QRCode(box, {text:'https://diia.gov.ua', width:180, height:180, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
     }
     var barSvg = document.getElementById('fi-bar-svg');
     if (barSvg && typeof JsBarcode !== 'undefined') {
-      JsBarcode('#fi-bar-svg', USER.passportNum, {format:'CODE128', width:2, height:70, displayValue:true, fontSize:13, lineColor:'#000'});
-      barSvg.style.display = 'none';
+      barSvg.innerHTML = '';
+      barSvg.removeAttribute('viewBox');
+      var barVal = nums[idx] || USER.passportNum;
+      JsBarcode('#fi-bar-svg', barVal, {format:'CODE128', width:2, height:70, displayValue:true, fontSize:13, lineColor:'#000'});
     }
+    fiSwitchCode('qr');
     document.querySelectorAll('.fi-code-switch').forEach(function(btn){
-      btn.addEventListener('click', function(){ fiSwitchCode(btn.dataset.type); });
+      btn.onclick = function(){ fiSwitchCode(btn.dataset.type); };
     });
     updateTimerDisplay();
   }, 100);
 }
 
+
+    
 function fCard(html){ return '<div class="fi-card-white">' + html + '</div>'; }
 function fRow(label, value, copyVal){
   var copy = copyVal ? '<button class="fi-copy-btn" onclick="copyToClipboard(\'' + copyVal + '\')"><img src="https://www.svgrepo.com/show/500531/copy.svg" alt="Copy"></button>' : '';

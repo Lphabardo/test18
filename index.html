@@ -195,8 +195,8 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 
 /* Карточки внутри экрана группы */
 .birth-child-card {
-  flex: 0 0 85%;
-  max-width: 320px;
+  flex: 0 0 100%;
+  max-width: 340px;
   height: 480px;
   margin: 0 auto;
   background: rgba(255,255,255,0.28);
@@ -1585,7 +1585,7 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 
 
     <!-- ЭКРАН: АКТОВІ ЗАПИСИ ПРО НАРОДЖЕННЯ ДІТЕЙ -->
-<div id="birth-group-screen" style="display:none; position:fixed; inset:0; z-index:450; overflow-y:auto; padding:18px 16px 32px; background:linear-gradient(160deg, #dce5f7 0%, #f5e6f0 48%, #e9f5e6 100%);">
+<div id="birth-group-screen" style="display:none; position:fixed; inset:0; z-index:450; overflow-y:auto; padding:60px 16px 32px; background:linear-gradient(160deg, #dce5f7 0%, #f5e6f0 48%, #e9f5e6 100%);">
   <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
     <button id="birth-group-back-btn" style="width:40px; height:40px; border:none; background:transparent; font-size:26px; color:#0f1419; cursor:pointer; display:flex; align-items:center; justify-content:center;" aria-label="Назад">←</button>
     <h2 style="font-size:20px; font-weight:600; color:#0f1419; flex:1;">Актові записи про народження дітей</h2>
@@ -1823,7 +1823,7 @@ function openBirthGroupScreen() {
   BIRTH_ACTS.forEach(function(item, i) {
     var card = document.createElement('div');
     card.className = 'birth-child-card';
-    card.style.marginRight = '16px';
+    card.style.marginRight = '20px';
     card.innerHTML =
       '<h2 class="doc-header-title">Актовий запис про<br>народження моєї дитини</h2>' +
       '<div class="doc-main-body"><div class="doc-fields">' +
@@ -1831,7 +1831,7 @@ function openBirthGroupScreen() {
       '<div class="field-block"><span class="field-label">Дата народження:</span><span class="field-value">' + item.child.dob + '</span></div>' +
       '<div class="field-block"><span class="field-label">Місце народження:</span><span class="field-value">' + item.child.birthPlace + '</span></div>' +
       '</div></div>' +
-      '<div class="doc-status-ticker"><div class="ticker-wrap"><span class="ticker-text">Документ оновлено • Актуально</span></div></div>' +
+      '<div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>' +
       '<div class="doc-footer"><div class="doc-name-block">' +
       '<span class="doc-last-name">' + item.child.lastName + '</span>' +
       '<span class="doc-first-name">' + item.child.firstName + '</span>' +
@@ -1850,7 +1850,27 @@ function openBirthGroupScreen() {
 
   birthGroupIndex = 0;
   updateBirthGroupTransform(true);
+    updateTickerTime();
   screen.style.display = 'block';
+
+
+/* Обработчики кликов на карточках группы */
+track.querySelectorAll('.doc-menu-btn').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var idx = parseInt(btn.dataset.birthChild);
+    showToast('Меню для ребёнка ' + (idx + 1));
+  });
+});
+
+track.querySelectorAll('.birth-child-card').forEach(function(card) {
+  card.addEventListener('click', function(e) {
+    if (e.target.closest('.doc-menu-btn')) return;
+    card.classList.toggle('flipped');
+  });
+});
+
+    
 }
 
 function updateBirthGroupTransform(animate) {

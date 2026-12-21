@@ -774,67 +774,6 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 }
 
 
-
-
-
-    /* Обрезаем карусель и карточки */
-.carousel-window {
-  overflow: hidden;
-}
-
-.flip-card-inner {
-  overflow: hidden !important;
-}
-
-.passport-card-front {
-  overflow: hidden !important;
-}
-
-    
-    
-
-
-
-
-
-.card-birth {
-  background: rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-}
-
-.doc-group-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 4px 6px;
-  color: #0f1419;
-  font-size: 16px;
-  font-weight: 600;
-  z-index: 5;
-}
-
-.doc-group-badge svg {
-  width: 24px;
-  height: 24px;
-}
-
-
-
-    
-
-
-
-
-
-    
-
-
-    
-
 </style>
 <style>
   body { padding-top: env(safe-area-inset-top); }
@@ -1298,33 +1237,31 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
 
             <div class="flip-card-inner" data-index="6">
   <div class="passport-card-front card-pension" id="front-6">
-    <h2 class="doc-header-title">Пенсійне<br>посвідчення</h2>
-    <div class="doc-main-body">
-      <img class="doc-avatar doc-photo" src="" alt="">
-      <div class="doc-fields">
-        <div class="field-block">
-          <span class="field-label">Дата народження:</span>
-          <span class="field-value doc-dob"></span>
-        </div>
-        <div class="field-block">
-          <span class="field-label">Номер:</span>
-          <span class="field-value doc-pension-num"></span>
-        </div>
-        <div class="field-block">
-          <span class="field-label">Вид пенсії:</span>
-          <span class="field-value doc-pension-type"></span>
-        </div>
+  <h2 class="doc-header-title">Пенсійне<br>посвідчення</h2>
+  <div class="doc-main-body">
+    <img class="doc-avatar doc-photo" src="" alt="">
+    <div class="doc-fields" style="min-width:0; gap:10px;">
+      <div class="field-block">
+        <span class="field-label">Вид пенсії:</span>
+        <span class="field-value doc-pension-type" style="font-size:13px; line-height:1.25; word-break:break-word;"></span>
       </div>
-    </div>
-    <div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>
-    <div class="doc-footer">
-      <div class="doc-name-block">
-        <span class="doc-last-name doc-lastname"></span>
-        <span class="doc-first-name doc-fn-pat"></span>
+      <div class="field-block">
+        <span class="field-label">Номер пенсійної справи:</span>
+        <span class="field-value doc-pension-case" style="font-size:13px; word-break:break-all;"></span>
       </div>
-      <button class="doc-menu-btn" data-cardidx="6"></button>
     </div>
   </div>
+  <div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>
+  <div class="doc-footer">
+    <div class="doc-name-block">
+      <span class="doc-last-name doc-lastname"></span>
+      <span class="doc-first-name doc-fn-pat"></span>
+    </div>
+    <button class="doc-menu-btn" data-cardidx="6"></button>
+  </div>
+</div>
+
+              
   <div class="passport-card-back" id="back-6">
     <div class="back-tap-zone" data-cardidx="6">
       <div class="timer-text countdown-timer-el">Код діятиме ще 2:59 хв</div>
@@ -1346,67 +1283,6 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
   </div>
 </div>
 
-
-
-
-
-            
-
-<div class="flip-card-inner" data-index="7">
-  <div class="passport-card-front card-birth" id="front-7">
-    <h2 class="doc-header-title" id="birth-card-title">Актовий запис про<br>народження моєї<br>дитини</h2>
-    <div style="font-size:15px; font-weight:500; color:#0f1419; margin-bottom:20px;" id="birth-card-subtitle">Свідоцтва про народження</div>
-    <div class="doc-fields" style="gap:16px;">
-      <div class="field-block">
-        <span class="field-label">Дата народження:</span>
-        <span class="field-value" id="birth-card-dob"></span>
-      </div>
-      <div class="field-block">
-        <span class="field-label">Місце народження:</span>
-        <span class="field-value" id="birth-card-place"></span>
-      </div>
-    </div>
-    <div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>
-    <div class="doc-footer">
-      <div class="doc-name-block">
-        <span class="doc-last-name" id="birth-card-lastname"></span>
-        <span class="doc-first-name" id="birth-card-firstname"></span>
-        <span class="doc-first-name" id="birth-card-patronymic"></span>
-      </div>
-      <button class="doc-group-badge" id="birth-group-badge" style="display:none;" aria-label="Відкрити всі записи">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="12" height="15" rx="2"/>
-          <path d="M8 2h10a2 2 0 0 1 2 2v13"/>
-          <line x1="7" y1="9" x2="13" y2="9"/>
-          <line x1="7" y1="13" x2="11" y2="13"/>
-        </svg>
-        <span id="birth-group-count"></span>
-      </button>
-      <button class="doc-menu-btn" id="birth-card-menu-btn" data-cardidx="7"></button>
-    </div>
-  </div>
-  <div class="passport-card-back" id="back-7">
-    <div class="back-tap-zone" data-cardidx="7">
-      <div class="timer-text countdown-timer-el">Код діятиме ще 2:59 хв</div>
-      <div class="code-display-container">
-        <div class="qrcode-box" id="qrcode-7"></div>
-        <svg class="barcode-box" id="barcode-7"></svg>
-      </div>
-      <div class="back-controls-row">
-        <div class="control-item" data-type="qr" data-cardidx="7">
-          <button class="control-btn-circle btn-black qr-btn-el"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);" alt="QR"></button>
-          <span>QR-код</span>
-        </div>
-        <div class="control-item" data-type="bar" data-cardidx="7">
-          <button class="control-btn-circle btn-gray bar-btn-el"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;" alt="Barcode"></button>
-          <span>Штрихкод</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-            
 
             
             
@@ -1631,42 +1507,44 @@ body{background:linear-gradient(180deg,#b4d3e9 0%,#cae3f4 40%,#e3f2fd 70%,#e2f5d
    ЦЕНТРАЛЬНЕ СХОВИЩЕ — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
 ================================================================ */
 var USER = {
-  firstName: 'АРТЕМ',
-  lastName:       'БОНДАРЄВ',
-  patronymic:     'МИКОЛАЙОВИЧ',
-  firstNameEn:    'ARTEM',
-  lastNameEn:     'BONDARIEV',
-  dob:            '11.08.1986',
-  photoUA:        'https://i.postimg.cc/nh5RWdHF/image.png',   /* ← ТУТ міняй фото паспорта України (URL або base64) */
-  photoIntl:      'https://i.postimg.cc/bwPhK70Y/image.png',   /* ← ТУТ міняй фото закордонного паспорта */
-  photoDL:        'https://i.postimg.cc/9FBHvHSP/image.png',   /* ← ТУТ міняй фото водійських прав */
-  photo:          'https://i.postimg.cc/bwPhK70Y/image.png',   /* ← ТУТ міняй фото єДокументу */
-  signature:      'https://i.postimg.cc/y82F1Tdk/image-455.png',
+  firstName: 'СЕМЕН',
+  lastName:       'КРАВЧУК',
+  patronymic:     'ДМИТРОВИЧ',
+  firstNameEn:    'SEMEN',
+  lastNameEn:     'KRAVCHUK',
+  dob:            '10.03.2000',
+  photoUA:        'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото паспорта України (URL або base64) */
+  photoIntl:      'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото закордонного паспорта */
+  photoDL:        'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото водійських прав */
+  photo:          'https://i.postimg.cc/9MwVCT5b/image.png',   /* ← ТУТ міняй фото єДокументу */
+  signature:      'https://i.postimg.cc/GtZ6KS49/image.png',
   sex:            'Ч', sexEn: 'M',
   nationality:    'Україна', nationalityEn: 'Ukraine',
-  placeOfBirth:   'М. ДНІПРО ДНІПРОПЕТРОВСЬКА ОБЛАСТЬ, УКРАЇНА',
-  address:        'УКРАЇНА М. ДНІПРО, ВУЛ. ТОПОЛЯ-3 БУД.51 КВ 36', 
-  addressReg:     '09.09.2003',
-  passportNum:    '009125281',
-  passportIssue:  '11.05.2023',
-  passportExpiry: '11.05.2033',
-  passportAuth:   '2129',
-  unzr:           '19880418-13452',
-  foreignPassNum: 'HR467387',
-  foreignIssue:  '16.10.2020',
-  foreignExpiry:  '16.10.2030',
-  rnokpp:         '3163415578', 
+  placeOfBirth:   'М. ЛУЦЬК ВОЛИНСЬКА ОБЛАСТЬ, УКРАЇНА',
+  address:        'УКРАЇНА М. ОДЕСА, ВУЛ. СЕМЕНА ПАЛІЯ БУД. 72 КВ. 15', 
+  addressReg:     '30.04.2015',
+  passportNum:    '008337173',
+  passportIssue:  '13.10.2022',
+  passportExpiry: '13.10.2032',
+  passportAuth:   '4651',
+  unzr:           '20000310-06756',
+  foreignPassNum: 'FH637644',
+  foreignIssue:  '07.03.2025',
+  foreignExpiry:  '07.03.2035',
+  rnokpp:         '3732409018', 
   driverLicNum:   'ВHA 913511',
   driverCats:     'B, C',
   driverCatDate:  '22.01.2025',
   driverAuthority:'ТСЦ 8041',
   driverIssue:    '22.01.2025',
   driverExpiry:   '22.01.2055',
-  taxVerifiedDate:'21.01.2026',
-  photoPension:   'https://i.postimg.cc/nh5RWdHF/image.png',
-  pensionNum:     '1234567890',
-  pensionType:    'За віком',
-  pensionIssue:   '15.03.2024',
+  taxVerifiedDate:'11.12.2026',
+  photoPension:   'https://i.postimg.cc/9MwVCT5b/image.png',
+  pensionNum:     '5416221113',
+  pensionType:    'Соціальна пенсія, 3 гр., ЗАГАЛЬНЕ ЗАХВОРЮВАННЯ',
+  pensionCaseNum: '912567241011',
+  pensionIssue:   '17.10.2025',
+  pensionExpiry:  '16.10.2027',
 
 };
 /* ================================================================ */
@@ -1676,14 +1554,14 @@ var USER = {
    Порядок рядків визначає порядок карток у каруселі!
 ================================================================ */
 var CARDS = {
-  passport:   false, // 0 — Паспорт громадянина України
-  foreign:    true,  // 1 — Закордонний паспорт
-  rnokpp:     true,  // 2 — Картка платника податків
-  driver:     false,  // 3 — Посвідчення водія
-  edoc:       true,  // 4 — єДокумент
-  pension:    false,  // 6 — Пенсійне посвідчення
-  birthAct:   true,  // 7 — Актовий запис про народження моєї дитини
-  management: true   // 5 — Сторінка «Додати / Змінити порядок»
+  passport:   true,
+  foreign:    true,
+  rnokpp:     true,
+  driver:     false,
+  edoc:       true,
+  pension:    true,
+  birthAct:   true,
+  management: true
 };
 
 var CARD_INDEX_MAP = {
@@ -1697,235 +1575,51 @@ var CARD_INDEX_MAP = {
   birthAct: 7
 };
 
-    var CARD_ORDER = [
-  'passport',
-  'foreign',
-  'rnokpp',
-  'driver',
-  'edoc',
-  'pension',
-  'birthAct',
-  'management'
-];
 
 
 
 
-
-
+/* ===== ДАННЫЕ: АКТИ ЗАПИСИ ПРО НАРОЖДЕНИЕ ===== */
 var BIRTH_ACTS = [
   {
-    id: 'child-1',
-    codeValue: '749',
-    cardTitle: 'Актовий запис про народження моєї дитини',
-    docSubtitle: 'Свідоцтва про народження',
+    recordNumber: '749-2026',
     child: {
-      lastName: 'СТАНЕСКО',
-      firstName: 'МАРГАРИТА',
-      patronymic: 'МИКОЛАЇВНА',
-      sex: 'Жіноча',
-      dob: '27.12.1993',
-      birthPlace: 'Україна, місто Одеса'
+      lastName: 'КРАВЧУК',
+      firstName: 'СОФІЯ',
+      patronymic: 'ДМИТРІВНА',
+      sex: 'Ж',
+      dob: '15.06.2024',
+      birthPlace: 'М. ОДЕСА, ПОЛОГОВИЙ БУДИНОК №1'
     },
-    father: {
-      fullName: 'СТАНЕСКО МИКОЛА МИХАЙЛОВИЧ',
-      rnokpp: '2870909817',
-      dob: '08.08.1978'
-    },
-    mother: {
-      fullName: 'СТАНЕСКО СВІТЛАНА ВОЛОДИМИРІВНА',
-      citizenship: 'Громадянка України',
-      rnokpp: '2705525521'
-    },
-    record: {
-      number: '749',
-      date: '29.12.1993',
-      authority: 'Відділ ДРАЦС у м. Одеса'
-    },
-    issuedDocs: [
-      'Свідоцтво про народження серії І-ОД № 123456'
+    father: { lastName: 'КРАВЧУК', firstName: 'ДМИТРО', patronymic: 'ОЛЕКСІЙОВИЧ', rnokpp: '3732409018' },
+    mother: { lastName: 'КРАВЧУК', firstName: 'ОЛЕНА', patronymic: 'ІГОРІВНА', rnokpp: '3456789012' },
+    certificates: [
+      { series: 'ІІ', number: '638291', issueDate: '20.06.2024' }
     ]
   },
   {
-    id: 'child-2',
-    codeValue: '812',
-    cardTitle: 'Актовий запис про народження моєї дитини',
-    docSubtitle: 'Свідоцтва про народження',
+    recordNumber: '1124-2026',
     child: {
-      lastName: 'КОТЛЯР',
-      firstName: 'МАРІЯ',
-      patronymic: 'ВІКТОРІВНА',
-      sex: 'Жіноча',
-      dob: '12.11.2016',
-      birthPlace: 'Україна, Одеська область, Одеса'
+      lastName: 'КРАВЧУК',
+      firstName: 'МАКСИМ',
+      patronymic: 'ДМИТРОВИЧ',
+      sex: 'Ч',
+      dob: '02.09.2026',
+      birthPlace: 'М. ОДЕСА, ПОЛОГОВИЙ БУДИНОК №3'
     },
-    father: {
-      fullName: 'КОТЛЯР ВІКТОР ОЛЕКСАНДРОВИЧ',
-      rnokpp: '3011223344',
-      dob: '15.05.1985'
-    },
-    mother: {
-      fullName: 'КОТЛЯР ОЛЕНА СЕРГІЇВНА',
-      citizenship: 'Громадянка України',
-      rnokpp: '3122334455'
-    },
-    record: {
-      number: '812',
-      date: '18.11.2016',
-      authority: 'Відділ ДРАЦС у м. Одеса'
-    },
-    issuedDocs: [
-      'Свідоцтво про народження серії І-ОД № 654321'
+    father: { lastName: 'КРАВЧУК', firstName: 'ДМИТРО', patronymic: 'ОЛЕКСІЙОВИЧ', rnokpp: '3732409018' },
+    mother: { lastName: 'КРАВЧУК', firstName: 'ОЛЕНА', patronymic: 'ІГОРІВНА', rnokpp: '3456789012' },
+    certificates: [
+      { series: 'ІІ', number: '701455', issueDate: '10.09.2026' }
     ]
   }
 ];
 
-
-
-
-
-var CODES_MAP = new Map();
-
-function makeMainRef(cardKey) {
-  return { scope: 'main', cardKey: cardKey, origIndex: CARD_INDEX_MAP[cardKey], itemIndex: 0 };
-}
-
-function makeBirthRef(itemIndex) {
-  return { scope: 'birthAct', cardKey: 'birthAct', origIndex: CARD_INDEX_MAP.birthAct, itemIndex: itemIndex };
-}
-
-function getRefKey(ref) {
-  return ref.scope + ':' + ref.cardKey + ':' + ref.itemIndex;
-}
-
-
-    
-    var activeCardRef = null;
-
-function normalizeRef(input) {
-  if (input && typeof input === 'object' && input.scope) return input;
-  var idx = typeof input === 'number' ? input : parseInt(input, 10);
-  if (idx === CARD_INDEX_MAP.birthAct) {
-    return makeBirthRef(birthGroupState.index || 0);
-  }
-  var foundKey = Object.keys(CARD_INDEX_MAP).find(function(k) {
-    return CARD_INDEX_MAP[k] === idx;
-  }) || 'passport';
-  return makeMainRef(foundKey);
-}
-
-function getBirthActItem(ref) {
-  if (!ref || ref.scope !== 'birthAct') return null;
-  return BIRTH_ACTS[ref.itemIndex] || BIRTH_ACTS[0] || null;
-}
-
-
-    
-function renderBirthCodes(ref, mode) {
-  var item = getBirthActItem(ref);
-  if (!item) return;
-  var val = String(item.codeValue || item.record.number || '749');
-  var key = getRefKey(ref);
-
-  var qrHost = document.getElementById('fi-birth-qr') || document.getElementById('birth-qr-' + ref.itemIndex);
-  var barHost = document.getElementById('fi-birth-bar') || document.getElementById('birth-bar-' + ref.itemIndex);
-
-  if (qrHost && typeof QRCode !== 'undefined') {
-    qrHost.innerHTML = '';
-    new QRCode(qrHost, {
-      text: key + ':' + val,
-      width: 168,
-      height: 168,
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  }
-  if (barHost && typeof JsBarcode !== 'undefined') {
-    try {
-      JsBarcode(barHost, val, {
-        format: 'CODE128',
-        displayValue: true,
-        fontSize: 14,
-        height: 64,
-        margin: 8
-      });
-    } catch (err) {}
-  }
-
-  if (qrHost && barHost && mode) {
-    qrHost.style.display = mode === 'qr' ? 'flex' : 'none';
-    barHost.style.display = mode === 'bar' ? 'block' : 'none';
-  }
-}
-
-    
-
-    
-function buildBirthFullInfoHtml(ref) {
-  var item = getBirthActItem(ref);
-  if (!item) return '';
-
-  function row(label, value) {
-    return '<div style="display:flex;justify-content:space-between;gap:14px;margin-bottom:10px;font-size:14px;">'
-      + '<span style="color:#8e8e93;flex:0 0 42%;">' + label + '</span>'
-      + '<span style="color:#0f1419;font-weight:500;text-align:right;flex:1;">' + value + '</span>'
-      + '</div>';
-  }
-
-  function block(title, inner) {
-    return '<div style="background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,0.04);">'
-      + (title ? '<div style="font-size:15px;font-weight:700;color:#0f1419;margin-bottom:12px;">' + title + '</div>' : '')
-      + inner
-      + '</div>';
-  }
-
-  var childName = [item.child.lastName, item.child.firstName, item.child.patronymic].filter(Boolean).join(' ');
-  var docsHtml = (item.issuedDocs || []).map(function(d) {
-    return '<div style="font-size:14px;color:#0f1419;padding:6px 0;border-bottom:1px solid #f0f0f3;">' + d + '</div>';
-  }).join('') || '<div style="font-size:14px;color:#8e8e93;">Немає даних</div>';
-
-  return ''
-    + '<div style="font-size:20px;font-weight:700;margin-bottom:4px;">Актовий запис про народження</div>'
-    + '<div style="font-size:28px;font-weight:800;margin-bottom:14px;">' + (item.record.number || item.codeValue || '') + '</div>'
-    + block('',
-        '<div style="font-size:16px;font-weight:700;margin-bottom:12px;">' + childName + '</div>'
-        + row('Стать:', item.child.sex)
-        + row('Дата народження:', item.child.dob)
-        + row('Місце народження:', item.child.birthPlace)
-      )
-    + block('Інформація про батька',
-        row('ПІБ:', item.father.fullName)
-        + row('РНОКПП:', item.father.rnokpp)
-        + row('Дата народження:', item.father.dob)
-      )
-    + block('Інформація про матір',
-        row('ПІБ:', item.mother.fullName)
-        + row('Громадянство:', item.mother.citizenship)
-        + row('РНОКПП:', item.mother.rnokpp)
-      )
-    + block('Актовий запис',
-        row('Номер запису:', item.record.number)
-        + row('Дата складання:', item.record.date)
-        + row('Орган реєстрації:', item.record.authority)
-      )
-    + block('Видані свідоцтва', docsHtml)
-    + block('QR-код та штрихкод',
-        '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;">'
-        + '<div class="fi-qr-timer" id="fi-countdown-timer">Код діятиме ще 2:59 хв</div>'
-        + '<div id="fi-birth-qr" style="display:flex;justify-content:center;align-items:center;"></div>'
-        + '<svg id="fi-birth-bar" style="display:none;max-width:100%;"></svg>'
-        + '<div class="fi-controls-row">'
-        + '<div class="control-item"><button type="button" class="control-btn-circle btn-black" id="fi-birth-qr-btn">QR</button><span>QR-код</span></div>'
-        + '<div class="control-item"><button type="button" class="control-btn-circle btn-gray" id="fi-birth-bar-btn">BAR</button><span>Штрихкод</span></div>'
-        + '</div>'
-        + '</div>'
-      );
-}
-
-    
-
+var activeBirthIndex = 0;
     
 
 
+    
 
     
 var currentPin = [];
@@ -1952,10 +1646,12 @@ function populateUserData() {
     var idx2 = parseInt(card.dataset.index);
     var ph = card.querySelector('.doc-photo');
     if (ph && photoMap[idx2]) { ph.src = photoMap[idx2]; ph.alt = USER.firstName; }
-      
-      
-});
+    
+  });
 
+
+
+    
   document.querySelectorAll('.doc-signature').forEach(function(img){ img.src = USER.signature; });
   document.querySelectorAll('.doc-dob').forEach(function(el){ el.textContent = USER.dob; });
   document.querySelectorAll('.doc-passport-num').forEach(function(el){ el.textContent = USER.passportNum; });
@@ -1969,7 +1665,8 @@ function populateUserData() {
   document.querySelectorAll('.doc-driver-num').forEach(function(el){ el.textContent = USER.driverLicNum; });
   document.querySelectorAll('.doc-driver-cat').forEach(function(el){ el.textContent = USER.driverCats; });
   document.querySelectorAll('.doc-pension-num').forEach(function(el){ el.textContent = USER.pensionNum; });
-  document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textContent = USER.pensionType; });
+document.querySelectorAll('.doc-pension-type').forEach(function(el){ el.textContent = USER.pensionType; });
+  document.querySelectorAll('.doc-pension-case').forEach(function(el){ el.textContent = USER.pensionCaseNum; });
 
   /* Картка 1 — прізвище/ім'я для перекладу */
   var f1 = document.getElementById('front-1');
@@ -1987,45 +1684,50 @@ function populateUserData() {
     if (ln3) { ln3.dataset.uk = USER.lastName; ln3.dataset.en = USER.lastNameEn; ln3.textContent = USER.lastName; }
     if (fn3) { fn3.dataset.uk = USER.firstName + ' ' + USER.patronymic; fn3.dataset.en = USER.firstNameEn; fn3.textContent = USER.firstName + ' ' + USER.patronymic; }
   }
-
+      applyCardsConfig();
   populateBirthCard();
 }
 
+
+
+
+
+
+
+
+    /* ===== КАРТКА 7: АКТОВИЙ ЗАПИС ПРО НАРОДЖЕННЯ ===== */
 function populateBirthCard() {
   if (!BIRTH_ACTS.length) return;
-  
-  var first = BIRTH_ACTS[0];
-  document.getElementById('birth-card-subtitle').textContent = first.docSubtitle || 'Свідоцтва про народження';
-  document.getElementById('birth-card-dob').textContent = first.child.dob;
-  document.getElementById('birth-card-place').textContent = first.child.birthPlace;
-  document.getElementById('birth-card-lastname').textContent = first.child.lastName;
-  document.getElementById('birth-card-firstname').textContent = first.child.firstName;
-  document.getElementById('birth-card-patronymic').textContent = first.child.patronymic;
+  var item = BIRTH_ACTS[activeBirthIndex] || BIRTH_ACTS[0];
+  document.getElementById('birth-card-subtitle').textContent = 'Свідоцтва про народження';
+  document.getElementById('birth-card-dob').textContent = item.child.dob;
+  document.getElementById('birth-card-place').textContent = item.child.birthPlace;
+  document.getElementById('birth-card-lastname').textContent = item.child.lastName;
+  document.getElementById('birth-card-firstname').textContent = item.child.firstName;
+  document.getElementById('birth-card-patronymic').textContent = item.child.patronymic;
 
   var badge = document.getElementById('birth-group-badge');
+  var countEl = document.getElementById('birth-group-count');
   var menuBtn = document.getElementById('birth-card-menu-btn');
 
-  // 1. Кнопка меню (...) завжди видна
-  if (menuBtn) {
-    menuBtn.style.display = '';
-  }
-
-  // 2. Бейдж групи показуємо тільки якщо записів 2 або більше
+  if (menuBtn) menuBtn.style.display = '';
   if (badge) {
     if (BIRTH_ACTS.length >= 2) {
-           badge.style.display = 'inline-flex';
-      var countEl = document.getElementById('birth-group-count');
+      badge.style.display = 'inline-flex';
       if (countEl) countEl.textContent = BIRTH_ACTS.length;
     } else {
       badge.style.display = 'none';
     }
   }
 }
-    
-
 
     
 
+
+
+
+
+    
 
 
         function applyCardsConfig() {
@@ -2044,13 +1746,9 @@ function populateBirthCard() {
     allCards[k].style.display = 'none';
   });
 
-
-
-
-// 2. Включаємо та ставимо в порядку з масиву CARD_ORDER
+  // 2. Включаємо та ставимо в порядку з об'єкта CARDS
   var visibleCount = 0;
-  CARD_ORDER.forEach(function(key) {
-    if (key === 'birthAct' && (!Array.isArray(BIRTH_ACTS) || !BIRTH_ACTS.length)) return;
+  Object.keys(CARDS).forEach(function(key) {
     var origIdx = CARD_INDEX_MAP[key];
     var card = allCards[origIdx];
     if (CARDS[key] && card) {
@@ -2059,9 +1757,6 @@ function populateBirthCard() {
       visibleCount++;
     }
   });
-
-
-            
 
   totalCards = visibleCount;
 
@@ -2144,7 +1839,7 @@ function pressNum(num) {
     
     // Получаем правильный PIN из localStorage или используем стандартный 1111
     var saved = localStorage.getItem('user_app_pin');
-    var correctPin = saved ? JSON.parse(saved) : [1,5,0,5];
+    var correctPin = saved ? JSON.parse(saved) : [0,0,0,0];
 
     // Сравниваем то, что ввел юзер, с правильным кодом
     if (JSON.stringify(currentPin) === JSON.stringify(correctPin)) {
@@ -2254,50 +1949,17 @@ function flipCard(cardInner) {
 
 /* ---- QR & BARCODE ---- */
 function generateCodesForIndex(idx) {
+  if (codesGenerated[idx]) return;
   var qrBox = document.getElementById('qrcode-' + idx);
-  var barEl = document.getElementById('barcode-' + idx);
-
-  if (idx !== 7 && codesGenerated[idx]) return;
-
-  var codeVal = USER.passportNum;
-  var qrText = 'https://diia.gov.ua';
-
-  if (idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]) {
-    var ref = (activeCardRef && activeCardRef.scope === 'birthAct') ? activeCardRef : makeBirthRef(0);
-    var item = getBirthActItem(ref) || BIRTH_ACTS[0];
-    codeVal = String(item.codeValue || (item.record && item.record.number) || '749');
-    qrText = codeVal;
-  }
-
   if (qrBox && typeof QRCode !== 'undefined') {
     qrBox.innerHTML = '';
-    qrBox.style.display = 'flex';
-    new QRCode(qrBox, {
-      text: qrText,
-      width: 170,
-      height: 170,
-      colorDark: '#000',
-      colorLight: '#fff',
-      correctLevel: QRCode.CorrectLevel.H
-    });
+    new QRCode(qrBox, {text:'https://diia.gov.ua', width:170, height:170, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
   }
-
+  var barEl = document.getElementById('barcode-' + idx);
   if (barEl && typeof JsBarcode !== 'undefined') {
-    barEl.innerHTML = '';
-    try {
-      JsBarcode(barEl, codeVal, {
-        format: 'CODE128',
-        width: 2,
-        height: 75,
-        displayValue: true,
-        fontSize: 14,
-        lineColor: '#000',
-        background: '#fff'
-      });
-    } catch (e) {}
+    JsBarcode('#barcode-' + idx, USER.passportNum, {format:'CODE128', width:2, height:75, displayValue:true, fontSize:14, lineColor:'#000', background:'#fff'});
     barEl.style.display = 'none';
   }
-
   codesGenerated[idx] = true;
 }
 
@@ -2340,9 +2002,7 @@ function updateTimerDisplay() {
 }
 
 /* ---- BOTTOM SHEET ---- */
-function openBottomSheet(cardIdxOrRef) {
-    activeCardRef = normalizeRef(cardIdxOrRef);
-var cardIdx = activeCardRef.origIndex;
+function openBottomSheet(cardIdx) {
   activeSheetCardIdx = cardIdx;
   var translateBtn = document.getElementById('sheet-translate-btn');
   var translateLabel = document.getElementById('sheet-translate-label');
@@ -2442,28 +2102,9 @@ var nums = [USER.passportNum, USER.foreignPassNum, USER.rnokpp, USER.driverLicNu
   else if (idx === 2) html = fiRnokpp();
   else if (idx === 3) html = fiDriver();
   else if (idx === 6) html = fiPension();
-  else if (idx === 7) html = buildBirthFullInfoHtml(activeCardRef || makeBirthRef(0));
-  else html = fiEdoc();
- if (idx !== 7) html += fiQrBlock();
+else html = fiEdoc();
+  html += fiQrBlock();
   scroll.innerHTML = html;
-    if (idx === 7) {
-    var ref = activeCardRef || makeBirthRef(0);
-    renderBirthCodes(ref, 'qr');
-    resetAndStartTimer();
-    var qrBtn = document.getElementById('fi-birth-qr-btn');
-    var barBtn = document.getElementById('fi-birth-bar-btn');
-    if (qrBtn) qrBtn.onclick = function() {
-      renderBirthCodes(ref, 'qr');
-      qrBtn.className = 'control-btn-circle btn-black';
-      if (barBtn) barBtn.className = 'control-btn-circle btn-gray';
-    };
-    if (barBtn) barBtn.onclick = function() {
-      renderBirthCodes(ref, 'bar');
-      barBtn.className = 'control-btn-circle btn-black';
-      if (qrBtn) qrBtn.className = 'control-btn-circle btn-gray';
-    };
-  }
-  if (idx === 7) renderBirthCodes(activeCardRef || makeBirthRef(0), 'qr');
 
   setTimeout(function(){
     var box = document.getElementById('fi-qr-container');
@@ -2600,14 +2241,63 @@ function fiEdoc(){
 
 
 
+
+
+
+
+
+
+
+  
+
+
+
+
 function fiPension(){
-  return fPersonBlock(false)
+  var fiPhoto = USER.photoPension || USER.photo;
+  function pRow(label, val){
+    return '<div style="display:flex;align-items:flex-start;margin-bottom:14px;">'
+      + '<span style="width:45%;font-size:14px;color:#8e8e93;line-height:1.3;">' + label + '</span>'
+      + '<span style="flex:1;font-size:15px;color:#000;font-weight:500;">' + val + '</span>'
+      + '</div>';
+  }
+  return fCard(
+      '<div class="fi-ua-fullname">' + USER.lastName + ' ' + USER.firstName + '<br>' + USER.patronymic + '</div>'
+      + '<div class="fi-photo-row">'
+      + '<img src="' + fiPhoto + '" class="fi-large-avatar" alt="Фото">'
+      + '<div class="fi-photo-side-fields" style="min-width:0;">'
+      + '<div class="fi-data-group" style="margin-bottom:12px;">'
+      + '<span class="fi-meta-label">Вид пенсії:</span>'
+      + '<span class="fi-val-text" style="font-size:14px;word-break:break-word;">' + USER.pensionType + '</span>'
+      + '</div>'
+      + '<div class="fi-data-group">'
+      + '<span class="fi-meta-label">Номер пенсійної справи:</span>'
+      + '<span class="fi-val-text" style="font-size:14px;word-break:break-all;">' + USER.pensionCaseNum + '</span>'
+      + '</div>'
+      + '</div></div>'
+    )
     + fCard(
-        fRow('Номер посвідчення:', '<span style="font-size:18px;font-weight:600;">' + USER.pensionNum + '</span>', USER.pensionNum)
-        + fRow('Вид пенсії:', USER.pensionType)
-        + fRow('Дата видачі:', USER.pensionIssue)
+        pRow('Стать:', USER.sex)
+        + pRow('Дата народження:', USER.dob)
+        + pRow('Дата документа:', USER.pensionIssue)
+        + '<div style="display:flex;align-items:flex-start;">'
+        + '<span style="width:45%;font-size:14px;color:#8e8e93;line-height:1.3;">Дійсний до:</span>'
+        + '<span style="flex:1;font-size:15px;color:#000;font-weight:500;">' + USER.pensionExpiry + '</span>'
+        + '</div>'
       );
 }
+
+
+
+
+
+  
+
+
+            
+
+
+  
 
     
 
@@ -2707,6 +2397,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('btnDel').addEventListener('click', deleteNum);
   updateTickerTime();
   applyCardsConfig();
+  
 });
 
 
@@ -2747,189 +2438,7 @@ function closeDiiaScanner() {
 }
 
 
-var birthGroupState = {
-  index: 0,
-  startX: 0,
-  dx: 0,
-  dragged: false
-};
-
-function renderBirthGroupCarousel() {
-  var track = document.getElementById('birth-group-track');
-  var dots = document.getElementById('birth-group-dots');
-  if (!track || !dots) return;
-
-  track.innerHTML = '';
-  dots.innerHTML = '';
-
-  BIRTH_ACTS.forEach(function(item, i) {
-    var slide = document.createElement('div');
-    slide.className = 'flip-card-inner';
-    slide.style.flex = '0 0 100%';
-    slide.style.maxWidth = '330px';
-    slide.dataset.childIdx = i;
-
-    slide.innerHTML =
-      '<div class="passport-card-front card-birth" style="position:relative; width:100%;">'
-        + '<h2 class="doc-header-title">' + (item.cardTitle || 'Актовий запис про народження моєї дитини') + '</h2>'
-        + '<div style="font-size:15px; font-weight:500; color:#0f1419; margin-bottom:20px;">' + (item.docSubtitle || 'Свідоцтва про народження') + '</div>'
-        + '<div class="doc-fields" style="gap:16px;">'
-          + '<div class="field-block"><span class="field-label">Дата народження:</span><span class="field-value">' + item.child.dob + '</span></div>'
-          + '<div class="field-block"><span class="field-label">Місце народження:</span><span class="field-value">' + item.child.birthPlace + '</span></div>'
-        + '</div>'
-        + '<div class="doc-status-ticker"><div class="ticker-wrap fi-ticker-target"></div></div>'
-        + '<div class="doc-footer">'
-          + '<div class="doc-name-block">'
-            + '<span class="doc-last-name">' + item.child.lastName + '</span>'
-            + '<span class="doc-first-name">' + item.child.firstName + '</span>'
-            + '<span class="doc-first-name">' + item.child.patronymic + '</span>'
-          + '</div>'
-          + '<button class="doc-menu-btn" data-birth-menu="' + i + '"></button>'
-        + '</div>'
-      + '</div>'
-      + '<div class="passport-card-back" style="position:relative; width:100%;">'
-        + '<div class="back-tap-zone" data-birth-back="' + i + '">'
-          + '<div class="timer-text countdown-timer-el">Код діятиме ще 2:59 хв</div>'
-          + '<div class="code-display-container">'
-            + '<div class="qrcode-box" id="birth-qr-' + i + '"></div>'
-            + '<svg class="barcode-box" id="birth-bar-' + i + '"></svg>'
-          + '</div>'
-          + '<div class="back-controls-row">'
-            + '<div class="control-item" data-birth-type="qr" data-child-idx="' + i + '"><button class="control-btn-circle btn-black">QR</button><span>QR-код</span></div>'
-            + '<div class="control-item" data-birth-type="bar" data-child-idx="' + i + '"><button class="control-btn-circle btn-gray">BAR</button><span>Штрихкод</span></div>'
-          + '</div>'
-        + '</div>'
-      + '</div>';
-
-    track.appendChild(slide);
-
-    if (BIRTH_ACTS.length > 1) {
-      var dot = document.createElement('div');
-      dot.className = 'c-dot' + (i === birthGroupState.index ? ' active' : '');
-      dot.addEventListener('click', (function(idx) {
-        return function() { jumpBirthGroup(idx); };
-      })(i));
-      dots.appendChild(dot);
-    }
-  });
-
-  updateBirthGroupTransform(false);
-}
-
-function updateBirthGroupTransform(animate) {
-  var track = document.getElementById('birth-group-track');
-  var dots = document.getElementById('birth-group-dots');
-  if (!track) return;
-  var slide = track.querySelector('.flip-card-inner');
-  var step = slide ? (slide.offsetWidth + 60) : 390;
-  track.style.transition = animate ? 'transform 0.35s cubic-bezier(0.25,0.8,0.25,1)' : 'none';
-  track.style.transform = 'translateX(' + (-birthGroupState.index * step + birthGroupState.dx) + 'px)';
-  if (dots) {
-    Array.prototype.forEach.call(dots.children, function(d, i) {
-      d.classList.toggle('active', i === birthGroupState.index);
-    });
-  }
-}
-
-function jumpBirthGroup(idx) {
-  birthGroupState.index = Math.max(0, Math.min(BIRTH_ACTS.length - 1, idx));
-  birthGroupState.dx = 0;
-  updateBirthGroupTransform(true);
-}
-
-function openBirthGroupScreen(startIdx) {
-  birthGroupState.index = startIdx || 0;
-  birthGroupState.dx = 0;
-  document.getElementById('birth-group-screen').style.display = 'block';
-  renderBirthGroupCarousel();
-  if (typeof populateTickers === 'function') populateTickers();
-}
-
-function closeBirthGroupScreen() {
-  document.getElementById('birth-group-screen').style.display = 'none';
-}
-
-var backBtn = document.getElementById('birth-group-back-btn');
-if (backBtn) backBtn.addEventListener('click', closeBirthGroupScreen);
-
-var badge = document.getElementById('birth-group-badge');
-if (badge) badge.addEventListener('click', function(e) {
-  e.stopPropagation();
-  if (BIRTH_ACTS.length >= 2) openBirthGroupScreen(0);
-});
-
-(function bindBirthGroupGestures() {
-  var track = document.getElementById('birth-group-track');
-  if (!track) return;
-
-  track.addEventListener('pointerdown', function(e) {
-    birthGroupState.startX = e.clientX;
-    birthGroupState.dx = 0;
-    birthGroupState.dragged = false;
-  });
-
-  track.addEventListener('pointermove', function(e) {
-    if (!e.buttons) return;
-    var delta = e.clientX - birthGroupState.startX;
-    if (!birthGroupState.dragged && Math.abs(delta) < 8) return;
-    birthGroupState.dragged = true;
-    birthGroupState.dx = delta;
-    updateBirthGroupTransform(false);
-  });
-
-  function finishSwipe() {
-    if (birthGroupState.dragged) {
-      if (Math.abs(birthGroupState.dx) > 55) {
-        jumpBirthGroup(birthGroupState.index + (birthGroupState.dx < 0 ? 1 : -1));
-      } else {
-        updateBirthGroupTransform(true);
-      }
-    }
-    birthGroupState.dx = 0;
-    birthGroupState.dragged = false;
-  }
-
-  track.addEventListener('pointerup', finishSwipe);
-  track.addEventListener('pointercancel', finishSwipe);
-
-  track.addEventListener('click', function(e) {
-    if (birthGroupState.dragged) return;
-    var menuBtn = e.target.closest('[data-birth-menu]');
-    if (menuBtn) {
-      e.stopPropagation();
-      var childIdx = parseInt(menuBtn.dataset.birthMenu, 10);
-      if (typeof openBottomSheet === 'function') {
-        openBottomSheet(makeBirthRef(childIdx));
-      }
-      return;
-    }
-    var card = e.target.closest('.flip-card-inner');
-    if (card) card.classList.toggle('flipped');
-  });
-})();
-
-    
-
-
-    
 
 </script>
-
-
-<div id="birth-group-screen" style="display:none; position:fixed; inset:0; z-index:450; overflow-y:auto; padding:18px 16px 32px; background:linear-gradient(160deg, #dce5f7 0%, #f5e6f0 48%, #e9f5e6 100%);">
-  <div style="max-width:420px; margin:0 auto;">
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
-      <button id="birth-group-back-btn" style="width:40px; height:40px; border:none; background:transparent; font-size:26px; color:#0f1419; cursor:pointer; display:flex; align-items:center; justify-content:center;" aria-label="Назад">←</button>
-      <h2 style="margin:0; font-size:21px; line-height:1.2; font-weight:700; color:#0f1419;">Актові записи про<br>народження дітей</h2>
-    </div>
-
-    <div class="carousel-window" style="width:100%; overflow:hidden;">
-      <div id="birth-group-track" style="display:flex; gap:60px; transition:transform 0.35s cubic-bezier(0.25,0.8,0.25,1); align-items:flex-start;"></div>
-    </div>
-
-    <div id="birth-group-dots" style="display:flex; justify-content:center; gap:8px; margin-top:16px;"></div>
-  </div>
-</div>
-    
 </body>
 </html>

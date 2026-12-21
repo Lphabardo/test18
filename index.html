@@ -2065,12 +2065,12 @@ function openBirthFullInfo(childIndex) {
   html += '<div class="fi-certificate-num">' + certNum + '</div>';
   html += '<div class="fi-row"><span class="fi-row-label">Дата видачі:</span><span class="fi-row-value">' + cert.issueDate + '</span></div></div>';
 
-  html += '<div class="fi-card-white fi-qr-card" style="display:flex;flex-direction:column;align-items:center;">';
+  html += '<div class="fi-card-white fi-qr-card">';
   html += '<div class="fi-qr-timer" id="birth-fi-timer">Код діятиме ще 2:59 хв</div>';
-  html += '<div style="width:200px;height:200px;margin:16px 0;"><div id="birth-fi-qr"></div><svg id="birth-fi-bar" style="display:none;"></svg></div>';
-  html += '<div class="fi-controls-row" style="display:flex;gap:40px;">';
-  html += '<div class="control-item"><button class="control-btn-circle btn-black" id="birth-qr-switch"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);"></button><span>QR-код</span></div>';
-  html += '<div class="control-item"><button class="control-btn-circle btn-gray" id="birth-bar-switch"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;"></button><span>Штрихкод</span></div>';
+  html += '<div class="fi-qr-box" style="display:flex;justify-content:center;align-items:center;margin:16px 0;"><div id="birth-fi-qr"></div><svg id="birth-fi-bar" style="display:none;max-width:100%;height:75px;"></svg></div>';
+  html += '<div class="fi-controls-row">';
+  html += '<div class="control-item"><button type="button" class="control-btn-circle btn-black" id="birth-qr-switch"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);"></button><span>QR-код</span></div>';
+  html += '<div class="control-item"><button type="button" class="control-btn-circle btn-gray" id="birth-bar-switch"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;"></button><span>Штрихкод</span></div>';
   html += '</div></div>';
 
   document.getElementById('birth-fi-scroll').innerHTML = html;

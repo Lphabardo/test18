@@ -1863,6 +1863,7 @@ var BIRTH_ACTS = [
 ];
 
 var activeBirthIndex = 0;
+var activeBirthChildIndex = 0;
     
 
 
@@ -2128,11 +2129,12 @@ function openBirthGroupScreen() {
 
   /* Переворот + меню + QR/BAR на вложенных карточках */
   track.addEventListener('click', function(e) {
-    var menuBtn = e.target.closest('.doc-menu-btn');
+        var menuBtn = e.target.closest('.doc-menu-btn');
     if (menuBtn) {
       e.stopPropagation();
-      var idx = parseInt(menuBtn.dataset.birthChild);
-      openBirthFullInfo(idx);
+      activeBirthChildIndex = parseInt(menuBtn.dataset.birthChild);
+      activeSheetCardIdx = 7;
+      document.getElementById('sheet-overlay').classList.add('open');
       return;
     }
     var ctrl = e.target.closest('.control-item');

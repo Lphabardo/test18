@@ -1910,8 +1910,13 @@ function buildBirthFullInfoHtml(ref) {
     + block('Видані свідоцтва', docsHtml)
     + block('QR-код та штрихкод',
         '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;">'
-        + '<div id="fi-birth-qr"></div>'
-        + '<svg id="fi-birth-bar"></svg>'
+        + '<div class="fi-qr-timer" id="fi-countdown-timer">Код діятиме ще 2:59 хв</div>'
+        + '<div id="fi-birth-qr" style="display:flex;justify-content:center;align-items:center;"></div>'
+        + '<svg id="fi-birth-bar" style="display:none;max-width:100%;"></svg>'
+        + '<div class="fi-controls-row">'
+        + '<div class="control-item"><button type="button" class="control-btn-circle btn-black" id="fi-birth-qr-btn">QR</button><span>QR-код</span></div>'
+        + '<div class="control-item"><button type="button" class="control-btn-circle btn-gray" id="fi-birth-bar-btn">BAR</button><span>Штрихкод</span></div>'
+        + '</div>'
         + '</div>'
       );
 }
@@ -2254,19 +2259,44 @@ function flipCard(cardInner) {
 
 /* ---- QR & BARCODE ---- */
 function generateCodesForIndex(idx) {
-  if (codesGenerated[idx]) return;
   var qrBox = document.getElementById('qrcode-' + idx);
-  if (qrBox && typeof QRCode !== 'undefined') {
-    qrBox.innerHTML = '';
-   var qrText = 'https://diia.gov.ua';
-    if (idx === 7 && BIRTH_ACTS[0]) qrText = String(BIRTH_ACTS[0].codeValue || BIRTH_ACTS[0].record.number || '749');
-    new QRCode(qrBox, {text: qrText, width:170, height:170, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
-  }
   var barEl = document.getElementById('barcode-' + idx);
-  if (barEl && typeof JsBarcode !== 'undefined') {
-    JsBarcode('#barcode-' + idx, USER.passportNum, {format:'CODE128', width:2, height:75, displayValue:true, fontSize:14, lineColor:'#000', background:'#fff'});
-    barEl.style.display = 'none';
+
+  if (qrBox && typeof QRCode !== 'undefined' && (idx === 7 || !codesGenerated[idx])) {
+    var qrVal = 'https://diia.gov.ua';
+    if (idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]) {
+      qrVal = String(BIRTH_ACTS[0].codeValue || (BIRTH_ACTS[0].record && BIRTH_ACTS[0].record.number) || '749');
+    }
+    qrBox.innerHTML = '';
+    qrBox.style.display = 'flex';
+    new QRCode(qrBox, {
+      text: qrVal,
+      width: 170,
+      height: 170,
+      colorDark: '#000',
+      colorLight: '#fff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
   }
+
+  if (barEl && typeof JsBarcode !== 'undefined' && (idx === 7 || !codesGenerated[idx])) {
+    var barVal = idx === 7 && Array.isArray(BIRTH_ACTS) && BIRTH_ACTS[0]
+      ? String((BIRTH_ACTS[0].record && BIRTH_ACTS[0].record.number) || BIRTH_ACTS[0].codeValue || '749')
+      : USER.passportNum;
+    try {
+      JsBarcode(barEl, barVal, {
+        format: 'CODE128',
+        width: 2,
+        height: 75,
+        displayValue: true,
+        fontSize: 14,
+        lineColor: '#000',
+        background: '#fff'
+      });
+    } catch (e) {}
+    if (idx !== 7) barEl.style.display = 'none';
+  }
+
   codesGenerated[idx] = true;
 }
 
@@ -2415,6 +2445,23 @@ var nums = [USER.passportNum, USER.foreignPassNum, USER.rnokpp, USER.driverLicNu
   else html = fiEdoc();
  if (idx !== 7) html += fiQrBlock();
   scroll.innerHTML = html;
+    if (idx === 7) {
+    var ref = activeCardRef || makeBirthRef(0);
+    renderBirthCodes(ref, 'qr');
+    resetAndStartTimer();
+    var qrBtn = document.getElementById('fi-birth-qr-btn');
+    var barBtn = document.getElementById('fi-birth-bar-btn');
+    if (qrBtn) qrBtn.onclick = function() {
+      renderBirthCodes(ref, 'qr');
+      qrBtn.className = 'control-btn-circle btn-black';
+      if (barBtn) barBtn.className = 'control-btn-circle btn-gray';
+    };
+    if (barBtn) barBtn.onclick = function() {
+      renderBirthCodes(ref, 'bar');
+      barBtn.className = 'control-btn-circle btn-black';
+      if (qrBtn) qrBtn.className = 'control-btn-circle btn-gray';
+    };
+  }
   if (idx === 7) renderBirthCodes(activeCardRef || makeBirthRef(0), 'qr');
 
   setTimeout(function(){

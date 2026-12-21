@@ -2129,14 +2129,18 @@ function openBirthGroupScreen() {
 
   /* Переворот + меню + QR/BAR на вложенных карточках */
   track.addEventListener('click', function(e) {
-        var menuBtn = e.target.closest('.doc-menu-btn');
+           var menuBtn = e.target.closest('.doc-menu-btn');
     if (menuBtn) {
       e.stopPropagation();
       activeBirthChildIndex = parseInt(menuBtn.dataset.birthChild);
       activeSheetCardIdx = 7;
-      document.getElementById('sheet-overlay').classList.add('open');
+      closeBirthGroupScreen();
+      setTimeout(function() {
+        document.getElementById('sheet-overlay').classList.add('open');
+      }, 100);
       return;
     }
+      
     var ctrl = e.target.closest('.control-item');
     if (ctrl) {
       e.stopPropagation();

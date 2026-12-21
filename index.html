@@ -2235,26 +2235,64 @@ function openBirthGroupScreen() {
         qrB.className = 'control-btn-circle btn-black qr-btn-el';
         barB.className = 'control-btn-circle btn-gray bar-btn-el';
       } else {
-        qr.style.display = 'none'; bar.style.display = 'block';
+        qr.style.display = 'none';
+        bar.style.display = 'block';
         qrB.className = 'control-btn-circle btn-gray qr-btn-el';
         barB.className = 'control-btn-circle btn-black bar-btn-el';
-        if (typeof JsBarcode !== 'undefined') {
-  try {
-    bar.innerHTML = '';
-    JsBarcode(bar, BIRTH_ACTS[cIdx].recordNumber, {format:'CODE128',width:2,height:75,displayValue:true,fontSize:14,margin:0});
-  } catch(err){}
-}
+
+        var act = BIRTH_ACTS[cIdx];
+        var codeVal = String((act && act.recordNumber) || '').trim();
+        if (codeVal && typeof JsBarcode !== 'undefined') {
+          bar.innerHTML = '';
+          bar.removeAttribute('viewBox');
+          try {
+            JsBarcode(bar, codeVal, {
+              format: 'CODE128',
+              width: 2,
+              height: 70,
+              displayValue: true,
+              fontSize: 14,
+              margin: 4
+            });
+          } catch (err) {
+            console.warn('JsBarcode error (birth group):', err);
+          }
+        }
+        resetAndStartTimer();
       }
       return;
     }
+
     var inner = e.target.closest('.flip-card-inner');
     if (inner) {
       inner.classList.toggle('flipped');
       if (inner.classList.contains('flipped')) {
+        var childIdx = parseInt(inner.dataset.index.replace('birth-', ''), 10);
+        var actItem = BIRTH_ACTS[childIdx];
         var qrBox = inner.querySelector('.qrcode-box');
-        var childIdx = parseInt(inner.dataset.index.replace('birth-',''));
-        if (qrBox && typeof QRCode !== 'undefined' && !qrBox.dataset.done) {
-          new QRCode(qrBox, {text: BIRTH_ACTS[childIdx].recordNumber, width:150, height:150, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+        var barEl = inner.querySelector('.barcode-box');
+        var qrBtn = inner.querySelector('.qr-btn-el');
+        var barBtn = inner.querySelector('.bar-btn-el');
+
+        if (qrBox && barEl) {
+          qrBox.style.display = 'flex';
+          barEl.style.display = 'none';
+        }
+        if (qrBtn && barBtn) {
+          qrBtn.className = 'control-btn-circle btn-black qr-btn-el';
+          barBtn.className = 'control-btn-circle btn-gray bar-btn-el';
+        }
+
+        if (qrBox && actItem && typeof QRCode !== 'undefined' && !qrBox.dataset.done) {
+          qrBox.innerHTML = '';
+          new QRCode(qrBox, {
+            text: String(actItem.recordNumber),
+            width: 150,
+            height: 150,
+            colorDark: '#000',
+            colorLight: '#fff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
           qrBox.dataset.done = '1';
         }
         resetAndStartTimer();
@@ -2262,6 +2300,8 @@ function openBirthGroupScreen() {
     }
   });
 }
+
+    
     
 
 function updateBirthGroupTransform(animate) {

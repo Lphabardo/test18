@@ -1954,60 +1954,71 @@ function openBirthFullInfo(childIndex) {
   var item = BIRTH_ACTS[childIndex];
   if (!item) return;
 
-  // Заголовок и номер
-  document.getElementById('birth-fi-title').textContent = 'Актовий запис про народження';
-  document.getElementById('birth-fi-record-num').textContent = item.recordNumber;
-  document.getElementById('birth-fi-copy-btn').onclick = function() { copyToClipboard(item.recordNumber); };
-
-  // Бегущая строка
-  updateTickerTime();
-
   var cert = item.certificates[0];
   var certNum = cert.series + ' ' + cert.number;
 
-  // Генерация HTML блоков
+  document.getElementById('birth-fi-title').textContent = 'Актовий запис про народження';
+  document.getElementById('birth-fi-record-num').textContent = item.recordNumber;
+
   var html = '';
-  
-  // 1. Ребенок
-  html += '<div class="fi-card-white">' +
-    '<div style="font-size:22px;font-weight:700;color:#000;margin-bottom:16px;">' + item.child.lastName + ' ' + item.child.firstName + '<br>' + item.child.patronymic + '</div>' +
-    '<div class="fi-row"><span class="fi-row-label">Стать:</span><span class="fi-row-value">' + item.child.sex + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.child.dob + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Місце народження:</span><span class="fi-row-value">' + item.child.birthPlace + '</span></div>' +
-  '</div>';
+  html += '<div class="fi-card-white"><div style="font-size:22px;font-weight:700;color:#000;margin-bottom:16px;">' + item.child.lastName + ' ' + item.child.firstName + ' ' + item.child.patronymic + '</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Стать:</span><span class="fi-row-value">' + item.child.sex + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.child.dob + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Місце народження:</span><span class="fi-row-value">' + item.child.birthPlace + '</span></div></div>';
 
-  // 2. Отец
-  html += '<div class="fi-card-white">' +
-    '<div class="fi-section-title">Інформація про батька</div>' +
-    '<div class="fi-row"><span class="fi-row-label">ПІБ:</span><span class="fi-row-value">' + item.father.lastName + ' ' + item.father.firstName + ' ' + item.father.patronymic + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Громадянство:</span><span class="fi-row-value">' + item.father.citizenship + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">РНОКПП:</span><span class="fi-row-value">' + item.father.rnokpp + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.father.dob + '</span></div>' +
-  '</div>';
+  html += '<div class="fi-card-white"><div class="fi-section-title">Інформація про батька</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">ПІБ:</span><span class="fi-row-value">' + item.father.lastName + ' ' + item.father.firstName + ' ' + item.father.patronymic + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Громадянство:</span><span class="fi-row-value">' + item.father.citizenship + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">РНОКПП:</span><span class="fi-row-value">' + item.father.rnokpp + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.father.dob + '</span></div></div>';
 
-  // 3. Мать
-  html += '<div class="fi-card-white">' +
-    '<div class="fi-section-title">Інформація про матір</div>' +
-    '<div class="fi-row"><span class="fi-row-label">ПІБ:</span><span class="fi-row-value">' + item.mother.lastName + ' ' + item.mother.firstName + ' ' + item.mother.patronymic + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Громадянство:</span><span class="fi-row-value">' + item.mother.citizenship + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">РНОКПП:</span><span class="fi-row-value">' + item.mother.rnokpp + '</span></div>' +
-    '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.mother.dob + '</span></div>' +
-  '</div>';
+  html += '<div class="fi-card-white"><div class="fi-section-title">Інформація про матір</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">ПІБ:</span><span class="fi-row-value">' + item.mother.lastName + ' ' + item.mother.firstName + ' ' + item.mother.patronymic + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Громадянство:</span><span class="fi-row-value">' + item.mother.citizenship + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">РНОКПП:</span><span class="fi-row-value">' + item.mother.rnokpp + '</span></div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Дата народження:</span><span class="fi-row-value">' + item.mother.dob + '</span></div></div>';
 
-  // 4. Актовый запись
-  html += '<div class="fi-card-white">' +
-    '<div class="fi-section-title">Актовий запис</div>' +
-    '<div class="fi-row"><span class="fi-row-label">Номер запису:</span><span class="fi-row-value" style="display:flex;align-items:center;gap:8px;">' + item.recordNumber + ' <button class="fi-copy-btn" onclick="copyToClipboard(\'' + item.recordNumber + '\')"><img src="https://www.svgrepo.com/show/488886/copy-2.svg" alt="Copy"></button></span></div>' +
-    '<div style="margin-top:12px;font-size:14px;color:#000;line-height:1.4;">Орган державної реєстрації актів цивільного стану, що склав актовий запис:<br><b>' + item.recordAuthority + '</b></div>' +
-    '<div class="fi-row" style="margin-top:12px;"><span class="fi-row-label">Дата складання:</span><span class="fi-row-value">' + item.recordDate + '</span></div>' +
-  '</div>';
+  html += '<div class="fi-card-white"><div class="fi-section-title">Актовий запис</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Номер запису:</span><span class="fi-row-value">' + item.recordNumber + '</span></div>';
+  html += '<div style="margin-top:12px;font-size:14px;color:#000;line-height:1.4;">Орган державної реєстрації актів цивільного стану, що склав актовий запис:<br><b>' + item.recordAuthority + '</b></div>';
+  html += '<div class="fi-row" style="margin-top:12px;"><span class="fi-row-label">Дата складання:</span><span class="fi-row-value">' + item.recordDate + '</span></div></div>';
 
-  // 5. Свидетельства
-  html += '<div class="fi-card-white">' +
-    '<div class="fi
+  html += '<div class="fi-card-white"><div class="fi-section-title">Видані свідоцтва</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Номер свідоцтва:</span><span class="fi-row-value"></span></div>';
+  html += '<div class="fi-certificate-num">' + certNum + '</div>';
+  html += '<div class="fi-row"><span class="fi-row-label">Дата видачі:</span><span class="fi-row-value">' + cert.issueDate + '</span></div></div>';
 
+  html += '<div class="fi-card-white fi-qr-card" style="display:flex;flex-direction:column;align-items:center;">';
+  html += '<div class="fi-qr-timer" id="birth-fi-timer">Код діятиме ще 2:59 хв</div>';
+  html += '<div style="width:200px;height:200px;margin:16px 0;"><div id="birth-fi-qr"></div><svg id="birth-fi-bar" style="display:none;"></svg></div>';
+  html += '<div class="fi-controls-row" style="display:flex;gap:40px;">';
+  html += '<div class="control-item"><button class="control-btn-circle btn-black" id="birth-qr-switch"><img src="https://www.svgrepo.com/show/365672/qr-code-thin.svg" style="width:24px;height:24px;filter:invert(100%);"></button><span>QR-код</span></div>';
+  html += '<div class="control-item"><button class="control-btn-circle btn-gray" id="birth-bar-switch"><img src="https://www.svgrepo.com/show/113432/bar-code.svg" style="width:24px;height:24px;"></button><span>Штрихкод</span></div>';
+  html += '</div></div>';
 
+  document.getElementById('birth-fi-scroll').innerHTML = html;
+  updateTickerTime();
 
+  var screen = document.getElementById('birth-full-info-screen');
+  screen.classList.add('open');
+  screen.style.transform = 'translateY(0)';
+
+  setTimeout(function() {
+    var qrBox = document.getElementById('birth-fi-qr');
+    if (qrBox && typeof QRCode !== 'undefined') {
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {text: item.recordNumber, width:180, height:180, colorDark:'#000', colorLight:'#fff', correctLevel:QRCode.CorrectLevel.H});
+    }
+    var barEl = document.getElementById('birth-fi-bar');
+    if (barEl && typeof JsBarcode !== 'undefined') {
+      JsBarcode(barEl, item.recordNumber, {format:'CODE128', width:2, height:70, displayValue:true, fontSize:13});
+    }
+    var qrBtn = document.getElementById('birth-qr-switch');
+    var barBtn = document.getElementById('birth-bar-switch');
+    if (qrBtn) qrBtn.onclick = function(){ switchBirthCode('qr'); };
+    if (barBtn) barBtn.onclick = function(){ switchBirthCode('bar'); };
+  }, 100);
+}
 
 
 
